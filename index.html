@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Introduction to Data Analytics in R</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2333;
+    --border: #30363d;
+    --accent: #f78166;
+    --accent2: #79c0ff;
+    --accent3: #56d364;
+    --accent4: #e3b341;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --heading: #ffffff;
+    --code-bg: #0d1117;
+    --keyword: #ff7b72;
+    --string: #a5d6ff;
+    --comment: #6e7681;
+    --fn: #d2a8ff;
+    --num: #f2cc60;
+    --var: #e6edf3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #1a2332 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(121,192,255,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 80% 100%, rgba(247,129,102,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent3);
+    background: rgba(86,211,100,0.1);
+    border: 1px solid rgba(86,211,100,0.25);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900;
+    color: var(--heading);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto 32px;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-meta span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .hero-meta span b { color: var(--accent2); }
+
+  /* LAYOUT */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent2);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin: 48px 0 32px;
+  }
+  .toc h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .toc ol {
+    list-style: none;
+    counter-reset: toc;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 24px;
+  }
+  @media(max-width:600px){ .toc ol { grid-template-columns: 1fr; } }
+  .toc li { counter-increment: toc; }
+  .toc a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-family: 'Source Serif 4', serif;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .toc a::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    min-width: 22px;
+  }
+  .toc a:hover { color: var(--accent2); }
+
+  /* SECTIONS */
+  section {
+    padding: 56px 0 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 20px;
+    line-height: 1.25;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--accent2);
+    margin: 36px 0 14px;
+    font-weight: 700;
+  }
+
+  h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent3);
+    letter-spacing: 0.08em;
+    margin: 28px 0 10px;
+    text-transform: uppercase;
+  }
+
+  p { margin-bottom: 16px; }
+  p + p { margin-top: 0; }
+
+  strong { color: var(--heading); font-weight: 600; }
+  em { color: var(--accent4); font-style: italic; }
+
+  /* CODE BLOCKS */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 24px 0;
+    overflow: hidden;
+  }
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+  .code-lang {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent3);
+    letter-spacing: 0.1em;
+  }
+  .code-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .code-dots { display: flex; gap: 6px; }
+  .code-dots span {
+    width: 11px; height: 11px; border-radius: 50%;
+  }
+  .code-dots span:nth-child(1) { background: #ff5f57; }
+  .code-dots span:nth-child(2) { background: #febc2e; }
+  .code-dots span:nth-child(3) { background: #28c840; }
+
+  pre {
+    padding: 20px 22px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    line-height: 1.7;
+    tab-size: 2;
+  }
+
+  /* Syntax colors */
+  .kw  { color: var(--keyword); font-weight: 700; }
+  .fn  { color: var(--fn); }
+  .str { color: var(--string); }
+  .cm  { color: var(--comment); font-style: italic; }
+  .num { color: var(--num); }
+  .op  { color: var(--accent); }
+  .pkg { color: var(--accent3); }
+  .var { color: var(--var); }
+  .out { color: #6e9955; }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 24px 0;
+    border-left: 4px solid;
+    font-size: 15px;
+  }
+  .callout.info {
+    background: rgba(121,192,255,0.06);
+    border-color: var(--accent2);
+  }
+  .callout.tip {
+    background: rgba(86,211,100,0.06);
+    border-color: var(--accent3);
+  }
+  .callout.warn {
+    background: rgba(227,179,65,0.07);
+    border-color: var(--accent4);
+  }
+  .callout-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .info .callout-title  { color: var(--accent2); }
+  .tip .callout-title   { color: var(--accent3); }
+  .warn .callout-title  { color: var(--accent4); }
+
+  /* INLINE CODE */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: rgba(255,255,255,0.06);
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; margin: 24px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  td code { font-size: 12px; }
+
+  /* GRID CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: var(--accent2); transform: translateY(-2px); }
+  .card-icon { font-size: 22px; margin-bottom: 10px; }
+  .card h4 { margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); text-transform: uppercase; }
+  .card p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  /* STEP BADGE */
+  .step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #000;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .step-row {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    font-size: 15px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 48px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  footer span { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">COMPREHENSIVE GUIDE</div>
+  <h1>Introduction to<br><span>Data Analytics</span> in R</h1>
+  <p>From loading raw data to visualizing insights — a complete, practical reference for the modern R analyst.</p>
+  <div class="hero-meta">
+    <span>Language: <b>R</b></span>
+    <span>Level: <b>Beginner → Intermediate</b></span>
+    <span>Topics: <b>12 Sections</b></span>
+    <span>Edition: <b>2026</b></span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- TOC -->
+<div class="toc">
+  <h3>Table of Contents</h3>
+  <ol>
+    <li><a href="#s1">What is Data Analytics?</a></li>
+    <li><a href="#s2">Setting Up Your R Environment</a></li>
+    <li><a href="#s3">R Basics &amp; Data Structures</a></li>
+    <li><a href="#s4">Loading CSV Files</a></li>
+    <li><a href="#s5">Loading Excel (.xlsx) Files</a></li>
+    <li><a href="#s6">Loading Text (.txt) Files</a></li>
+    <li><a href="#s7">Loading JSON &amp; Other Formats</a></li>
+    <li><a href="#s8">Data Exploration &amp; EDA</a></li>
+    <li><a href="#s9">Data Cleaning &amp; Wrangling</a></li>
+    <li><a href="#s10">Descriptive Statistics</a></li>
+    <li><a href="#s11">Data Visualization</a></li>
+    <li><a href="#s12">Putting It All Together</a></li>
+  </ol>
+</div>
+
+<!-- SECTION 1 -->
+<section id="s1">
+  <div class="section-label">Section 01</div>
+  <h2>What is Data Analytics?</h2>
+  <p>Data analytics is the science of examining raw data to draw meaningful conclusions, identify patterns, and support decision-making. It spans four key types:</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🔍</div>
+      <h4>Descriptive</h4>
+      <p>Summarises past data. <em>What happened?</em></p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔎</div>
+      <h4>Diagnostic</h4>
+      <p>Explores causes. <em>Why did it happen?</em></p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔮</div>
+      <h4>Predictive</h4>
+      <p>Forecasts future. <em>What will happen?</em></p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <h4>Prescriptive</h4>
+      <p>Recommends actions. <em>What should we do?</em></p>
+    </div>
+  </div>
+
+  <p><strong>Why R?</strong> R was built specifically for statistical computing and data analysis. It has a vast ecosystem (CRAN has 20,000+ packages), is free and open-source, and is the dominant language in academia, biostatistics, survey analysis, and data science.</p>
+
+  <p>The typical analytics workflow follows this pipeline:</p>
+  <div class="step-row"><span class="step">1</span><div><strong>Import</strong> — load your data from files, databases, or APIs.</div></div>
+  <div class="step-row"><span class="step">2</span><div><strong>Tidy</strong> — restructure data so every column is a variable, every row an observation.</div></div>
+  <div class="step-row"><span class="step">3</span><div><strong>Transform</strong> — filter, aggregate, create new variables.</div></div>
+  <div class="step-row"><span class="step">4</span><div><strong>Visualise</strong> — plot data to reveal patterns.</div></div>
+  <div class="step-row"><span class="step">5</span><div><strong>Model</strong> — apply statistical or machine learning models.</div></div>
+  <div class="step-row"><span class="step">6</span><div><strong>Communicate</strong> — report findings clearly.</div></div>
+</section>
+
+<!-- SECTION 2 -->
+<section id="s2">
+  <div class="section-label">Section 02</div>
+  <h2>Setting Up Your R Environment</h2>
+
+  <h3>Installing R and RStudio</h3>
+  <p>Download R from <strong>cran.r-project.org</strong> and RStudio Desktop from <strong>posit.co/download/rstudio-desktop</strong>. On Kali/Ubuntu Linux, you can install from the terminal:</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Terminal (Bash)</div>
+      <div class="code-lang">BASH</div>
+    </div>
+    <pre><span class="cm"># Install R on Debian/Ubuntu/Kali</span>
+sudo apt update
+sudo apt install r-base r-base-dev -y
+
+<span class="cm"># Verify installation</span>
+R --version</pre>
+  </div>
+
+  <h3>Installing Essential Packages</h3>
+  <p>Run this once in your R console to install the core toolkit used throughout this guide:</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">R Console</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="cm"># Core data manipulation and visualisation</span>
+<span class="fn">install.packages</span>(<span class="fn">c</span>(
+  <span class="str">"tidyverse"</span>,    <span class="cm"># dplyr, ggplot2, readr, tidyr, purrr, etc.</span>
+  <span class="str">"readxl"</span>,       <span class="cm"># read Excel .xlsx and .xls files</span>
+  <span class="str">"writexl"</span>,      <span class="cm"># write Excel files</span>
+  <span class="str">"openxlsx"</span>,     <span class="cm"># advanced Excel read/write with formatting</span>
+  <span class="str">"jsonlite"</span>,     <span class="cm"># parse and write JSON</span>
+  <span class="str">"haven"</span>,        <span class="cm"># import SPSS, SAS, Stata files</span>
+  <span class="str">"data.table"</span>,   <span class="cm"># ultra-fast large dataset operations</span>
+  <span class="str">"janitor"</span>,      <span class="cm"># clean column names, tabulate data</span>
+  <span class="str">"skimr"</span>,        <span class="cm"># rich summary statistics</span>
+  <span class="str">"DBI"</span>,          <span class="cm"># database connectivity</span>
+  <span class="str">"RSQLite"</span>,      <span class="cm"># SQLite interface</span>
+  <span class="str">"httr"</span>,         <span class="cm"># HTTP requests for API data</span>
+  <span class="str">"lubridate"</span>,    <span class="cm"># date-time manipulation</span>
+  <span class="str">"stringr"</span>,      <span class="cm"># string manipulation (in tidyverse)</span>
+  <span class="str">"corrplot"</span>      <span class="cm"># correlation matrix visualisation</span>
+))
+
+<span class="cm"># Load the core tidyverse (loads 8 packages at once)</span>
+<span class="fn">library</span>(<span class="pkg">tidyverse</span>)</pre>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-title">📘 Pro Tip</div>
+    Installing <code>tidyverse</code> gives you <code>readr</code>, <code>dplyr</code>, <code>ggplot2</code>, <code>tidyr</code>, <code>purrr</code>, <code>tibble</code>, <code>stringr</code>, and <code>forcats</code> all at once. This is your single most important install.
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+<section id="s3">
+  <div class="section-label">Section 03</div>
+  <h2>R Basics &amp; Data Structures</h2>
+  <p>Before loading datasets, you need a firm grip on how R stores and handles data.</p>
+
+  <h3>Core Data Types</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Data Types</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="cm"># Numeric (double)</span>
+<span class="var">age</span>     <span class="op">&lt;-</span> <span class="num">25.5</span>
+<span class="fn">class</span>(<span class="var">age</span>)      <span class="cm"># "numeric"</span>
+
+<span class="cm"># Integer</span>
+<span class="var">count</span>   <span class="op">&lt;-</span> <span class="num">42L</span>
+<span class="fn">is.integer</span>(<span class="var">count</span>)  <span class="cm"># TRUE</span>
+
+<span class="cm"># Character (string)</span>
+<span class="var">name</span>    <span class="op">&lt;-</span> <span class="str">"Jean Marie"</span>
+
+<span class="cm"># Logical (boolean)</span>
+<span class="var">is_student</span> <span class="op">&lt;-</span> <span class="kw">TRUE</span>
+
+<span class="cm"># Factor (categorical variable — crucial for stats!)</span>
+<span class="var">grade</span>   <span class="op">&lt;-</span> <span class="fn">factor</span>(<span class="str">"A"</span>, levels <span class="op">=</span> <span class="fn">c</span>(<span class="str">"F"</span>, <span class="str">"D"</span>, <span class="str">"C"</span>, <span class="str">"B"</span>, <span class="str">"A"</span>))
+
+<span class="cm"># Date</span>
+<span class="var">today</span>   <span class="op">&lt;-</span> <span class="fn">Sys.Date</span>()
+<span class="fn">class</span>(<span class="var">today</span>)    <span class="cm"># "Date"</span></pre>
+  </div>
+
+  <h3>Key Data Structures</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Vectors, Lists, Data Frames, Tibbles</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="cm">## 1. VECTOR — single-type sequence</span>
+<span class="var">scores</span> <span class="op">&lt;-</span> <span class="fn">c</span>(<span class="num">78</span>, <span class="num">85</span>, <span class="num">92</span>, <span class="num">60</span>, <span class="num">77</span>)
+<span class="fn">mean</span>(<span class="var">scores</span>)  <span class="cm"># 78.4</span>
+<span class="var">scores</span>[<span class="var">scores</span> <span class="op">&gt;</span> <span class="num">80</span>]  <span class="cm"># 85, 92 — logical subsetting</span>
+
+<span class="cm">## 2. LIST — multi-type container</span>
+<span class="var">student</span> <span class="op">&lt;-</span> <span class="fn">list</span>(
+  name  <span class="op">=</span> <span class="str">"Jean Marie"</span>,
+  score <span class="op">=</span> <span class="num">92</span>,
+  pass  <span class="op">=</span> <span class="kw">TRUE</span>
+)
+<span class="var">student</span><span class="op">$</span>name   <span class="cm"># "Jean Marie"</span>
+<span class="var">student</span>[[<span class="num">2</span>]]  <span class="cm"># 92</span>
+
+<span class="cm">## 3. DATA FRAME — tabular data (base R)</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">data.frame</span>(
+  name  <span class="op">=</span> <span class="fn">c</span>(<span class="str">"Alice"</span>, <span class="str">"Bob"</span>, <span class="str">"Carol"</span>),
+  score <span class="op">=</span> <span class="fn">c</span>(<span class="num">85</span>, <span class="num">72</span>, <span class="num">91</span>),
+  pass  <span class="op">=</span> <span class="fn">c</span>(<span class="kw">TRUE</span>, <span class="kw">TRUE</span>, <span class="kw">TRUE</span>),
+  stringsAsFactors <span class="op">=</span> <span class="kw">FALSE</span>
+)
+<span class="fn">nrow</span>(<span class="var">df</span>); <span class="fn">ncol</span>(<span class="var">df</span>)   <span class="cm"># 3 rows, 3 columns</span>
+
+<span class="cm">## 4. TIBBLE — modern data frame (tidyverse)</span>
+<span class="var">tbl</span> <span class="op">&lt;-</span> <span class="fn">tibble</span>(
+  name  <span class="op">=</span> <span class="fn">c</span>(<span class="str">"Alice"</span>, <span class="str">"Bob"</span>, <span class="str">"Carol"</span>),
+  score <span class="op">=</span> <span class="fn">c</span>(<span class="num">85</span>, <span class="num">72</span>, <span class="num">91</span>)
+)
+<span class="var">tbl</span>  <span class="cm"># prints neatly with column types shown</span>
+
+<span class="cm">## 5. MATRIX — 2D numeric array</span>
+<span class="var">mat</span> <span class="op">&lt;-</span> <span class="fn">matrix</span>(<span class="num">1</span><span class="op">:</span><span class="num">9</span>, nrow <span class="op">=</span> <span class="num">3</span>, ncol <span class="op">=</span> <span class="num">3</span>)
+<span class="var">mat</span>[<span class="num">2</span>, <span class="num">3</span>]  <span class="cm"># element at row 2, col 3</span></pre>
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+<section id="s4">
+  <div class="section-label">Section 04</div>
+  <h2>Loading CSV Files</h2>
+  <p>CSV (Comma-Separated Values) is the most common flat-file format in data analytics. R gives you multiple ways to load them — choose based on file size and preference.</p>
+
+  <h3>Method 1: Base R — <code>read.csv()</code></h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Base R CSV Loading</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="cm"># Basic load — works out of the box, no packages needed</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">read.csv</span>(<span class="str">"data/students.csv"</span>)
+
+<span class="cm"># With options</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">read.csv</span>(
+  file             <span class="op">=</span> <span class="str">"data/students.csv"</span>,
+  header           <span class="op">=</span> <span class="kw">TRUE</span>,       <span class="cm"># first row = column names</span>
+  sep              <span class="op">=</span> <span class="str">","</span>,          <span class="cm"># delimiter (use ";" for European CSVs)</span>
+  stringsAsFactors <span class="op">=</span> <span class="kw">FALSE</span>,       <span class="cm"># keep strings as character</span>
+  na.strings       <span class="op">=</span> <span class="fn">c</span>(<span class="str">"NA"</span>, <span class="str">""</span>, <span class="str">"N/A"</span>, <span class="str">"null"</span>),  <span class="cm"># treat these as NA</span>
+  skip             <span class="op">=</span> <span class="num">0</span>,           <span class="cm"># rows to skip before header</span>
+  nrows            <span class="op">=</span> <span class="num">-1</span>           <span class="cm"># -1 = read all rows</span>
+)
+
+<span class="cm"># European-style CSV (semicolon separator, comma decimal)</span>
+<span class="var">df_eu</span> <span class="op">&lt;-</span> <span class="fn">read.csv2</span>(<span class="str">"data/european_data.csv"</span>)
+
+<span class="fn">head</span>(<span class="var">df</span>, <span class="num">6</span>)   <span class="cm"># first 6 rows</span>
+<span class="fn">str</span>(<span class="var">df</span>)      <span class="cm"># structure overview</span></pre>
+  </div>
+
+  <h3>Method 2: readr (tidyverse) — <code>read_csv()</code></h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">readr — Faster &amp; Smarter</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="fn">library</span>(<span class="pkg">readr</span>)   <span class="cm"># part of tidyverse</span>
+
+<span class="cm"># Simple — returns a tibble, prints column types automatically</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">read_csv</span>(<span class="str">"data/students.csv"</span>)
+
+<span class="cm"># With column type specification — for clean, predictable imports</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">read_csv</span>(
+  <span class="str">"data/students.csv"</span>,
+  col_types <span class="op">=</span> <span class="fn">cols</span>(
+    name    <span class="op">=</span> <span class="fn">col_character</span>(),
+    age     <span class="op">=</span> <span class="fn">col_integer</span>(),
+    score   <span class="op">=</span> <span class="fn">col_double</span>(),
+    date    <span class="op">=</span> <span class="fn">col_date</span>(format <span class="op">=</span> <span class="str">"%Y-%m-%d"</span>),
+    grade   <span class="op">=</span> <span class="fn">col_factor</span>(levels <span class="op">=</span> <span class="fn">c</span>(<span class="str">"F"</span>,<span class="str">"D"</span>,<span class="str">"C"</span>,<span class="str">"B"</span>,<span class="str">"A"</span>))
+  ),
+  na        <span class="op">=</span> <span class="fn">c</span>(<span class="str">""</span>, <span class="str">"NA"</span>, <span class="str">"N/A"</span>),
+  skip      <span class="op">=</span> <span class="num">0</span>,
+  n_max     <span class="op">=</span> <span class="kw">Inf</span>    <span class="cm"># read all rows</span>
+)
+
+<span class="cm"># Semicolon-separated</span>
+<span class="var">df_semi</span> <span class="op">&lt;-</span> <span class="fn">read_csv2</span>(<span class="str">"data/eu_data.csv"</span>)
+
+<span class="cm"># Tab-separated</span>
+<span class="var">df_tab</span> <span class="op">&lt;-</span> <span class="fn">read_tsv</span>(<span class="str">"data/data.tsv"</span>)
+
+<span class="cm"># Custom delimiter</span>
+<span class="var">df_pipe</span> <span class="op">&lt;-</span> <span class="fn">read_delim</span>(<span class="str">"data/data.psv"</span>, delim <span class="op">=</span> <span class="str">"|"</span>)</pre>
+  </div>
+
+  <h3>Method 3: data.table — <code>fread()</code> for Large Files</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">data.table — Fastest for Big CSVs</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="fn">library</span>(<span class="pkg">data.table</span>)
+
+<span class="cm"># fread auto-detects delimiter, header, types — blazing fast</span>
+<span class="var">dt</span> <span class="op">&lt;-</span> <span class="fn">fread</span>(<span class="str">"data/large_dataset.csv"</span>)
+
+<span class="cm"># Select only specific columns (saves memory on huge files)</span>
+<span class="var">dt</span> <span class="op">&lt;-</span> <span class="fn">fread</span>(<span class="str">"data/large_dataset.csv"</span>,
+            select <span class="op">=</span> <span class="fn">c</span>(<span class="str">"name"</span>, <span class="str">"age"</span>, <span class="str">"score"</span>))
+
+<span class="cm"># Read only first 1000 rows (for quick inspection)</span>
+<span class="var">dt_preview</span> <span class="op">&lt;-</span> <span class="fn">fread</span>(<span class="str">"data/large_dataset.csv"</span>, nrows <span class="op">=</span> <span class="num">1000</span>)
+
+<span class="cm"># Convert to tibble if you prefer tidyverse workflow</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">as_tibble</span>(<span class="var">dt</span>)</pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ Best Practice</div>
+    For files under 100 MB, use <code>readr::read_csv()</code>. For files over 500 MB or millions of rows, switch to <code>data.table::fread()</code> — it can be 10x faster.
+  </div>
+
+  <h3>Writing CSV Files</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Exporting to CSV</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="cm"># Base R</span>
+<span class="fn">write.csv</span>(<span class="var">df</span>, <span class="str">"output/result.csv"</span>, row.names <span class="op">=</span> <span class="kw">FALSE</span>)
+
+<span class="cm"># readr (no row names by default, faster)</span>
+<span class="fn">write_csv</span>(<span class="var">df</span>, <span class="str">"output/result.csv"</span>)
+
+<span class="cm"># data.table</span>
+<span class="fn">fwrite</span>(<span class="var">dt</span>, <span class="str">"output/result.csv"</span>)</pre>
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+<section id="s5">
+  <div class="section-label">Section 05</div>
+  <h2>Loading Excel (.xlsx / .xls) Files</h2>
+  <p>Excel files are ubiquitous in business and government. R has several packages to handle them — each with distinct strengths.</p>
+
+  <h3>readxl — Simple &amp; Reliable</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">readxl Package</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="fn">library</span>(<span class="pkg">readxl</span>)
+
+<span class="cm"># See all sheets in the workbook first</span>
+<span class="fn">excel_sheets</span>(<span class="str">"data/students.xlsx"</span>)
+<span class="cm"># [1] "Sheet1"  "Sheet2"  "Summary"</span>
+
+<span class="cm"># Read the first sheet (default)</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">read_excel</span>(<span class="str">"data/students.xlsx"</span>)
+
+<span class="cm"># Read a specific sheet by name</span>
+<span class="var">df_summary</span> <span class="op">&lt;-</span> <span class="fn">read_excel</span>(<span class="str">"data/students.xlsx"</span>, sheet <span class="op">=</span> <span class="str">"Summary"</span>)
+
+<span class="cm"># Read a specific sheet by index</span>
+<span class="var">df_s2</span> <span class="op">&lt;-</span> <span class="fn">read_excel</span>(<span class="str">"data/students.xlsx"</span>, sheet <span class="op">=</span> <span class="num">2</span>)
+
+<span class="cm"># Read a specific cell range (like Excel's A1:D20)</span>
+<span class="var">df_range</span> <span class="op">&lt;-</span> <span class="fn">read_excel</span>(
+  <span class="str">"data/report.xlsx"</span>,
+  sheet <span class="op">=</span> <span class="str">"Data"</span>,
+  range <span class="op">=</span> <span class="str">"B2:F50"</span>      <span class="cm"># cell range</span>
+)
+
+<span class="cm"># With column types and NA handling</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">read_excel</span>(
+  <span class="str">"data/students.xlsx"</span>,
+  col_types <span class="op">=</span> <span class="fn">c</span>(<span class="str">"text"</span>, <span class="str">"numeric"</span>, <span class="str">"date"</span>, <span class="str">"logical"</span>),
+  na        <span class="op">=</span> <span class="fn">c</span>(<span class="str">""</span>, <span class="str">"NA"</span>, <span class="str">"-"</span>),
+  skip      <span class="op">=</span> <span class="num">2</span>   <span class="cm"># skip 2 header rows</span>
+)
+
+<span class="cm"># Read ALL sheets into a named list</span>
+<span class="var">all_sheets</span> <span class="op">&lt;-</span> <span class="fn">lapply</span>(
+  <span class="fn">excel_sheets</span>(<span class="str">"data/students.xlsx"</span>),
+  <span class="kw">function</span>(s) <span class="fn">read_excel</span>(<span class="str">"data/students.xlsx"</span>, sheet <span class="op">=</span> s)
+)
+<span class="fn">names</span>(<span class="var">all_sheets</span>) <span class="op">&lt;-</span> <span class="fn">excel_sheets</span>(<span class="str">"data/students.xlsx"</span>)</pre>
+  </div>
+
+  <h3>openxlsx — Read &amp; Write with Formatting</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">openxlsx Package</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="fn">library</span>(<span class="pkg">openxlsx</span>)
+
+<span class="cm"># Read</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">read.xlsx</span>(<span class="str">"data/students.xlsx"</span>, sheet <span class="op">=</span> <span class="num">1</span>, startRow <span class="op">=</span> <span class="num">1</span>)
+
+<span class="cm"># Write a basic Excel file</span>
+<span class="fn">write.xlsx</span>(<span class="var">df</span>, <span class="str">"output/results.xlsx"</span>, rowNames <span class="op">=</span> <span class="kw">FALSE</span>)
+
+<span class="cm"># Write multiple data frames to separate sheets</span>
+<span class="var">wb</span> <span class="op">&lt;-</span> <span class="fn">createWorkbook</span>()
+<span class="fn">addWorksheet</span>(<span class="var">wb</span>, <span class="str">"Students"</span>)
+<span class="fn">addWorksheet</span>(<span class="var">wb</span>, <span class="str">"Summary"</span>)
+<span class="fn">writeData</span>(<span class="var">wb</span>, sheet <span class="op">=</span> <span class="str">"Students"</span>, x <span class="op">=</span> <span class="var">df</span>)
+<span class="fn">writeData</span>(<span class="var">wb</span>, sheet <span class="op">=</span> <span class="str">"Summary"</span>, x <span class="op">=</span> <span class="var">df_summary</span>)
+<span class="fn">saveWorkbook</span>(<span class="var">wb</span>, <span class="str">"output/multi_sheet.xlsx"</span>, overwrite <span class="op">=</span> <span class="kw">TRUE</span>)</pre>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠️ Note</div>
+    <code>readxl</code> can only <em>read</em> Excel files. To write Excel files use <code>writexl</code>, <code>openxlsx</code>, or <code>xlsx</code>. The <code>openxlsx</code> package does not require Java — unlike the older <code>xlsx</code> package which does.
+  </div>
+</section>
+
+<!-- SECTION 6 -->
+<section id="s6">
+  <div class="section-label">Section 06</div>
+  <h2>Loading Text (.txt) &amp; Other Delimited Files</h2>
+  <p>Plain text files come in many shapes: fixed-width columns, tab-delimited, pipe-delimited, or free-form. R handles all of them.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Text File Loading Strategies</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="cm">## --- Tab-separated TXT ---</span>
+<span class="var">df_tab</span> <span class="op">&lt;-</span> <span class="fn">read.delim</span>(<span class="str">"data/scores.txt"</span>)          <span class="cm"># base R, tab default</span>
+<span class="var">df_tab</span> <span class="op">&lt;-</span> <span class="fn">read_tsv</span>(<span class="str">"data/scores.txt"</span>)            <span class="cm"># readr</span>
+
+<span class="cm">## --- Custom delimiter TXT ---</span>
+<span class="var">df_pipe</span> <span class="op">&lt;-</span> <span class="fn">read.table</span>(
+  <span class="str">"data/data.txt"</span>,
+  sep    <span class="op">=</span> <span class="str">"|"</span>,       <span class="cm"># pipe delimiter</span>
+  header <span class="op">=</span> <span class="kw">TRUE</span>,
+  fill   <span class="op">=</span> <span class="kw">TRUE</span>       <span class="cm"># fill missing values</span>
+)
+
+<span class="cm">## --- Fixed-width format (FWF) ---</span>
+<span class="cm"># Used in census data, government datasets</span>
+<span class="var">df_fw</span> <span class="op">&lt;-</span> <span class="fn">read_fwf</span>(
+  <span class="str">"data/census.txt"</span>,
+  col_positions <span class="op">=</span> <span class="fn">fwf_widths</span>(
+    widths     <span class="op">=</span> <span class="fn">c</span>(<span class="num">10</span>, <span class="num">3</span>, <span class="num">8</span>, <span class="num">6</span>),  <span class="cm"># character widths per column</span>
+    col_names  <span class="op">=</span> <span class="fn">c</span>(<span class="str">"name"</span>, <span class="str">"age"</span>, <span class="str">"date"</span>, <span class="str">"code"</span>)
+  )
+)
+
+<span class="cm">## --- Read raw text lines ---</span>
+<span class="var">lines</span> <span class="op">&lt;-</span> <span class="fn">readLines</span>(<span class="str">"data/notes.txt"</span>)
+<span class="fn">length</span>(<span class="var">lines</span>)   <span class="cm"># number of lines</span>
+<span class="var">lines</span>[<span class="num">1</span><span class="op">:</span><span class="num">5</span>]      <span class="cm"># first 5 lines</span>
+
+<span class="cm">## --- Scan — read individual tokens ---</span>
+<span class="var">nums</span> <span class="op">&lt;-</span> <span class="fn">scan</span>(<span class="str">"data/numbers.txt"</span>, what <span class="op">=</span> <span class="fn">numeric</span>(), quiet <span class="op">=</span> <span class="kw">TRUE</span>)</pre>
+  </div>
+</section>
+
+<!-- SECTION 7 -->
+<section id="s7">
+  <div class="section-label">Section 07</div>
+  <h2>Loading JSON, SPSS, Stata, SAS, RDS &amp; More</h2>
+
+  <h3>JSON Files</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">jsonlite Package</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="fn">library</span>(<span class="pkg">jsonlite</span>)
+
+<span class="cm"># Read JSON file into R list/data frame</span>
+<span class="var">data_json</span> <span class="op">&lt;-</span> <span class="fn">fromJSON</span>(<span class="str">"data/records.json"</span>)
+
+<span class="cm"># Flatten nested JSON to data frame</span>
+<span class="var">df_json</span> <span class="op">&lt;-</span> <span class="fn">fromJSON</span>(<span class="str">"data/nested.json"</span>, flatten <span class="op">=</span> <span class="kw">TRUE</span>)
+
+<span class="cm"># Read from API (JSON response)</span>
+<span class="fn">library</span>(<span class="pkg">httr</span>)
+<span class="var">resp</span> <span class="op">&lt;-</span> <span class="fn">GET</span>(<span class="str">"https://api.example.com/data"</span>)
+<span class="var">df_api</span> <span class="op">&lt;-</span> <span class="fn">fromJSON</span>(<span class="fn">content</span>(<span class="var">resp</span>, <span class="str">"text"</span>), flatten <span class="op">=</span> <span class="kw">TRUE</span>)
+
+<span class="cm"># Write R object to JSON</span>
+<span class="fn">write_json</span>(<span class="var">df</span>, <span class="str">"output/result.json"</span>, pretty <span class="op">=</span> <span class="kw">TRUE</span>)</pre>
+  </div>
+
+  <h3>SPSS, Stata, SAS — Statistical Software Files</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">haven Package</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="fn">library</span>(<span class="pkg">haven</span>)   <span class="cm"># part of tidyverse</span>
+
+<span class="cm">## SPSS (.sav, .zsav)</span>
+<span class="var">df_spss</span> <span class="op">&lt;-</span> <span class="fn">read_sav</span>(<span class="str">"data/survey.sav"</span>)
+<span class="cm"># Variable labels preserved as attributes</span>
+<span class="fn">attr</span>(<span class="var">df_spss</span><span class="op">$</span>gender, <span class="str">"labels"</span>)   <span class="cm"># see value labels</span>
+
+<span class="cm">## Stata (.dta)</span>
+<span class="var">df_stata</span> <span class="op">&lt;-</span> <span class="fn">read_dta</span>(<span class="str">"data/panel.dta"</span>)
+
+<span class="cm">## SAS (.sas7bdat, .sas7bcat)</span>
+<span class="var">df_sas</span> <span class="op">&lt;-</span> <span class="fn">read_sas</span>(<span class="str">"data/medical.sas7bdat"</span>)
+
+<span class="cm">## Strip labels and convert to plain tibble</span>
+<span class="var">df_clean</span> <span class="op">&lt;-</span> <span class="fn">zap_labels</span>(<span class="var">df_spss</span>)</pre>
+  </div>
+
+  <h3>R Native Formats — RDS &amp; RData</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">RDS and RData — Fastest R-to-R Transfer</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="cm">## RDS — saves ONE R object</span>
+<span class="fn">saveRDS</span>(<span class="var">df</span>, <span class="str">"data/df_clean.rds"</span>)
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">readRDS</span>(<span class="str">"data/df_clean.rds"</span>)   <span class="cm"># fast, preserves all R types</span>
+
+<span class="cm">## RData — saves MULTIPLE objects into workspace</span>
+<span class="fn">save</span>(<span class="var">df</span>, <span class="var">model</span>, <span class="var">results</span>, file <span class="op">=</span> <span class="str">"data/session.RData"</span>)
+<span class="fn">load</span>(<span class="str">"data/session.RData"</span>)    <span class="cm"># restores all saved objects</span></pre>
+  </div>
+
+  <h3>SQLite &amp; Database Files</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">DBI + RSQLite</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="fn">library</span>(<span class="pkg">DBI</span>)
+<span class="fn">library</span>(<span class="pkg">RSQLite</span>)
+
+<span class="cm"># Connect to SQLite database file</span>
+<span class="var">con</span> <span class="op">&lt;-</span> <span class="fn">dbConnect</span>(<span class="fn">SQLite</span>(), <span class="str">"data/school.sqlite"</span>)
+
+<span class="cm"># List tables</span>
+<span class="fn">dbListTables</span>(<span class="var">con</span>)
+
+<span class="cm"># Run SQL query and get data frame</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">dbGetQuery</span>(<span class="var">con</span>, <span class="str">"SELECT * FROM students WHERE score &gt; 70"</span>)
+
+<span class="cm"># Write data back to database</span>
+<span class="fn">dbWriteTable</span>(<span class="var">con</span>, <span class="str">"cleaned_students"</span>, <span class="var">df_clean</span>, overwrite <span class="op">=</span> <span class="kw">TRUE</span>)
+
+<span class="cm"># Always close the connection</span>
+<span class="fn">dbDisconnect</span>(<span class="var">con</span>)</pre>
+  </div>
+
+  <h3>Quick Format Reference</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Format</th><th>Extension</th><th>Package</th><th>Function</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>CSV</td><td><code>.csv</code></td><td>readr / base</td><td><code>read_csv()</code> / <code>read.csv()</code></td></tr>
+        <tr><td>Tab-separated</td><td><code>.tsv</code>, <code>.txt</code></td><td>readr / base</td><td><code>read_tsv()</code> / <code>read.delim()</code></td></tr>
+        <tr><td>Excel</td><td><code>.xlsx</code>, <code>.xls</code></td><td>readxl</td><td><code>read_excel()</code></td></tr>
+        <tr><td>JSON</td><td><code>.json</code></td><td>jsonlite</td><td><code>fromJSON()</code></td></tr>
+        <tr><td>SPSS</td><td><code>.sav</code></td><td>haven</td><td><code>read_sav()</code></td></tr>
+        <tr><td>Stata</td><td><code>.dta</code></td><td>haven</td><td><code>read_dta()</code></td></tr>
+        <tr><td>SAS</td><td><code>.sas7bdat</code></td><td>haven</td><td><code>read_sas()</code></td></tr>
+        <tr><td>SQLite</td><td><code>.sqlite</code>, <code>.db</code></td><td>DBI + RSQLite</td><td><code>dbGetQuery()</code></td></tr>
+        <tr><td>R Native</td><td><code>.rds</code></td><td>base</td><td><code>readRDS()</code></td></tr>
+        <tr><td>R Workspace</td><td><code>.RData</code></td><td>base</td><td><code>load()</code></td></tr>
+        <tr><td>Fixed-width</td><td><code>.txt</code>, <code>.dat</code></td><td>readr</td><td><code>read_fwf()</code></td></tr>
+        <tr><td>Large CSV</td><td><code>.csv</code></td><td>data.table</td><td><code>fread()</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 8 -->
+<section id="s8">
+  <div class="section-label">Section 08</div>
+  <h2>Data Exploration &amp; EDA</h2>
+  <p>Exploratory Data Analysis (EDA) is the first thing you do after loading data. The goal is to understand the shape, quality, and characteristics of your dataset before any modelling.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Essential EDA Functions</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="fn">library</span>(<span class="pkg">tidyverse</span>)
+<span class="fn">library</span>(<span class="pkg">skimr</span>)
+<span class="fn">library</span>(<span class="pkg">janitor</span>)
+
+<span class="cm"># Use mtcars as demo dataset (built into R)</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">as_tibble</span>(mtcars)
+
+<span class="cm">## --- SHAPE & TYPES ---</span>
+<span class="fn">dim</span>(<span class="var">df</span>)           <span class="cm"># rows × columns: 32 × 11</span>
+<span class="fn">nrow</span>(<span class="var">df</span>); <span class="fn">ncol</span>(<span class="var">df</span>)
+<span class="fn">names</span>(<span class="var">df</span>)         <span class="cm"># column names</span>
+<span class="fn">str</span>(<span class="var">df</span>)           <span class="cm"># structure — types, preview</span>
+<span class="fn">glimpse</span>(<span class="var">df</span>)       <span class="cm"># tidyverse str() — nicer output</span>
+<span class="fn">class</span>(<span class="var">df</span>)         <span class="cm"># "tbl_df" "tbl" "data.frame"</span>
+
+<span class="cm">## --- FIRST/LAST LOOK ---</span>
+<span class="fn">head</span>(<span class="var">df</span>, <span class="num">10</span>)      <span class="cm"># first 10 rows</span>
+<span class="fn">tail</span>(<span class="var">df</span>, <span class="num">5</span>)       <span class="cm"># last 5 rows</span>
+<span class="fn">slice_sample</span>(<span class="var">df</span>, n <span class="op">=</span> <span class="num">5</span>)   <span class="cm"># 5 random rows</span>
+
+<span class="cm">## --- SUMMARY STATS ---</span>
+<span class="fn">summary</span>(<span class="var">df</span>)       <span class="cm"># min, Q1, median, mean, Q3, max per column</span>
+<span class="fn">skim</span>(<span class="var">df</span>)          <span class="cm"># skimr: richer summary with histograms</span>
+
+<span class="cm">## --- MISSING VALUES ---</span>
+<span class="fn">colSums</span>(<span class="fn">is.na</span>(<span class="var">df</span>))               <span class="cm"># NAs per column</span>
+<span class="fn">sum</span>(<span class="fn">is.na</span>(<span class="var">df</span>))                    <span class="cm"># total NAs</span>
+<span class="fn">mean</span>(<span class="fn">is.na</span>(<span class="var">df</span><span class="op">$</span>mpg)) <span class="op">*</span> <span class="num">100</span>          <span class="cm"># % missing in one column</span>
+
+<span class="cm">## --- DUPLICATES ---</span>
+<span class="fn">sum</span>(<span class="fn">duplicated</span>(<span class="var">df</span>))               <span class="cm"># number of duplicate rows</span>
+<span class="var">df_unique</span> <span class="op">&lt;-</span> <span class="fn">distinct</span>(<span class="var">df</span>)         <span class="cm"># remove duplicates</span>
+
+<span class="cm">## --- UNIQUE VALUES ---</span>
+<span class="fn">n_distinct</span>(<span class="var">df</span><span class="op">$</span>cyl)                <span class="cm"># how many unique cylinder counts</span>
+<span class="fn">unique</span>(<span class="var">df</span><span class="op">$</span>cyl)                     <span class="cm"># list them: 6 4 8</span>
+<span class="fn">table</span>(<span class="var">df</span><span class="op">$</span>cyl)                      <span class="cm"># frequency table</span>
+<span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">count</span>(cyl, sort <span class="op">=</span> <span class="kw">TRUE</span>)     <span class="cm"># tidyverse frequency count</span>
+
+<span class="cm">## --- COLUMN NAMES CLEANING (janitor) ---</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">clean_names</span>()          <span class="cm"># makes names snake_case, no spaces</span></pre>
+  </div>
+</section>
+
+<!-- SECTION 9 -->
+<section id="s9">
+  <div class="section-label">Section 09</div>
+  <h2>Data Cleaning &amp; Wrangling with dplyr</h2>
+  <p><code>dplyr</code> is the backbone of tidyverse data manipulation. Its six core verbs cover 90% of what you'll ever need to do to a dataset.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">The 6 Core dplyr Verbs</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="fn">library</span>(<span class="pkg">dplyr</span>)
+
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">as_tibble</span>(mtcars) <span class="op">|&gt;</span> <span class="fn">rownames_to_column</span>(<span class="str">"car"</span>)
+
+<span class="cm">## 1. FILTER — keep rows matching a condition</span>
+<span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">filter</span>(cyl <span class="op">==</span> <span class="num">6</span>)
+<span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">filter</span>(mpg <span class="op">&gt;</span> <span class="num">20</span>, cyl <span class="op">!=</span> <span class="num">8</span>)       <span class="cm"># AND condition</span>
+<span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">filter</span>(cyl <span class="op">%in%</span> <span class="fn">c</span>(<span class="num">4</span>, <span class="num">6</span>))          <span class="cm"># in a set</span>
+<span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">filter</span>(!<span class="fn">is.na</span>(mpg))               <span class="cm"># drop NAs in mpg</span>
+
+<span class="cm">## 2. SELECT — keep or drop columns</span>
+<span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">select</span>(car, mpg, cyl, hp)
+<span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">select</span>(<span class="op">-</span>vs, <span class="op">-</span>am)                  <span class="cm"># drop columns</span>
+<span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">select</span>(<span class="fn">starts_with</span>(<span class="str">"d"</span>))          <span class="cm"># columns starting with "d"</span>
+<span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">select</span>(<span class="fn">where</span>(is.numeric))          <span class="cm"># only numeric columns</span>
+
+<span class="cm">## 3. MUTATE — create or modify columns</span>
+<span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">mutate</span>(
+  kpl    <span class="op">=</span> mpg <span class="op">*</span> <span class="num">0.425</span>,                  <span class="cm"># miles/gallon → km/litre</span>
+  heavy  <span class="op">=</span> wt <span class="op">&gt;</span> <span class="num">3.5</span>,                      <span class="cm"># logical flag</span>
+  cyl_f  <span class="op">=</span> <span class="fn">factor</span>(cyl)                    <span class="cm"># convert to factor</span>
+)
+
+<span class="cm">## 4. SUMMARISE — aggregate to summary statistics</span>
+<span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">summarise</span>(
+  mean_mpg <span class="op">=</span> <span class="fn">mean</span>(mpg),
+  sd_mpg   <span class="op">=</span> <span class="fn">sd</span>(mpg),
+  n        <span class="op">=</span> <span class="fn">n</span>()
+)
+
+<span class="cm">## 5. GROUP_BY + SUMMARISE — group aggregations</span>
+<span class="var">df</span> <span class="op">|&gt;</span>
+  <span class="fn">group_by</span>(cyl) <span class="op">|&gt;</span>
+  <span class="fn">summarise</span>(
+    n        <span class="op">=</span> <span class="fn">n</span>(),
+    mean_mpg <span class="op">=</span> <span class="fn">mean</span>(mpg),
+    mean_hp  <span class="op">=</span> <span class="fn">mean</span>(hp),
+    max_wt   <span class="op">=</span> <span class="fn">max</span>(wt)
+  ) <span class="op">|&gt;</span>
+  <span class="fn">arrange</span>(<span class="fn">desc</span>(mean_mpg))              <span class="cm"># 6. ARRANGE — sort</span>
+
+<span class="cm">## --- HANDLING MISSING VALUES ---</span>
+<span class="cm"># Drop rows with any NA</span>
+<span class="var">df_clean</span> <span class="op">&lt;-</span> <span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">drop_na</span>()
+
+<span class="cm"># Drop rows with NA in specific columns</span>
+<span class="var">df_clean</span> <span class="op">&lt;-</span> <span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">drop_na</span>(mpg, hp)
+
+<span class="cm"># Replace NA with a value</span>
+<span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">mutate</span>(mpg <span class="op">=</span> <span class="fn">replace_na</span>(mpg, <span class="fn">mean</span>(mpg, na.rm <span class="op">=</span> <span class="kw">TRUE</span>)))
+
+<span class="cm">## --- RESHAPING: pivot_longer / pivot_wider ---</span>
+<span class="cm"># Wide → Long (for ggplot2 and most models)</span>
+<span class="var">df_long</span> <span class="op">&lt;-</span> <span class="var">df</span> <span class="op">|&gt;</span>
+  <span class="fn">pivot_longer</span>(
+    cols      <span class="op">=</span> <span class="fn">c</span>(mpg, hp, wt),
+    names_to  <span class="op">=</span> <span class="str">"metric"</span>,
+    values_to <span class="op">=</span> <span class="str">"value"</span>
+  )
+
+<span class="cm"># Long → Wide</span>
+<span class="var">df_wide</span> <span class="op">&lt;-</span> <span class="var">df_long</span> <span class="op">|&gt;</span>
+  <span class="fn">pivot_wider</span>(names_from <span class="op">=</span> metric, values_from <span class="op">=</span> value)
+
+<span class="cm">## --- JOINS ---</span>
+<span class="var">df_left</span>  <span class="op">&lt;-</span> <span class="fn">left_join</span>(<span class="var">df_a</span>, <span class="var">df_b</span>, by <span class="op">=</span> <span class="str">"id"</span>)
+<span class="var">df_inner</span> <span class="op">&lt;-</span> <span class="fn">inner_join</span>(<span class="var">df_a</span>, <span class="var">df_b</span>, by <span class="op">=</span> <span class="str">"id"</span>)
+<span class="var">df_full</span>  <span class="op">&lt;-</span> <span class="fn">full_join</span>(<span class="var">df_a</span>, <span class="var">df_b</span>, by <span class="op">=</span> <span class="str">"id"</span>)</pre>
+  </div>
+</section>
+
+<!-- SECTION 10 -->
+<section id="s10">
+  <div class="section-label">Section 10</div>
+  <h2>Descriptive Statistics</h2>
+  <p>After cleaning, characterise your data quantitatively before modelling.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Descriptive Statistics in R</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="var">x</span> <span class="op">&lt;-</span> <span class="fn">c</span>(<span class="num">23</span>, <span class="num">45</span>, <span class="num">12</span>, <span class="num">67</span>, <span class="num">34</span>, <span class="num">89</span>, <span class="num">23</span>, <span class="num">56</span>, <span class="num">41</span>, <span class="num">78</span>)
+
+<span class="cm">## Central tendency</span>
+<span class="fn">mean</span>(<span class="var">x</span>)            <span class="cm"># arithmetic mean: 46.8</span>
+<span class="fn">median</span>(<span class="var">x</span>)          <span class="cm"># median: 43.0</span>
+<span class="fn">Mode</span> <span class="op">&lt;-</span> <span class="kw">function</span>(v) {
+  <span class="var">ux</span> <span class="op">&lt;-</span> <span class="fn">unique</span>(v)
+  <span class="var">ux</span>[<span class="fn">which.max</span>(<span class="fn">tabulate</span>(<span class="fn">match</span>(v, <span class="var">ux</span>)))]
+}
+<span class="fn">Mode</span>(<span class="var">x</span>)            <span class="cm"># 23 (appears twice)</span>
+
+<span class="cm">## Spread</span>
+<span class="fn">var</span>(<span class="var">x</span>)             <span class="cm"># variance</span>
+<span class="fn">sd</span>(<span class="var">x</span>)              <span class="cm"># standard deviation</span>
+<span class="fn">range</span>(<span class="var">x</span>)           <span class="cm"># min and max</span>
+<span class="fn">diff</span>(<span class="fn">range</span>(<span class="var">x</span>))     <span class="cm"># range width: 77</span>
+<span class="fn">IQR</span>(<span class="var">x</span>)             <span class="cm"># interquartile range</span>
+
+<span class="cm">## Quantiles / percentiles</span>
+<span class="fn">quantile</span>(<span class="var">x</span>)                          <span class="cm"># Q0, Q1, Q2, Q3, Q4</span>
+<span class="fn">quantile</span>(<span class="var">x</span>, probs <span class="op">=</span> <span class="fn">c</span>(<span class="num">0.1</span>, <span class="num">0.9</span>))   <span class="cm"># 10th and 90th percentile</span>
+
+<span class="cm">## Shape</span>
+<span class="fn">library</span>(<span class="pkg">e1071</span>)
+<span class="fn">skewness</span>(<span class="var">x</span>)        <span class="cm"># 0 = symmetric, + = right skewed</span>
+<span class="fn">kurtosis</span>(<span class="var">x</span>)        <span class="cm"># peakedness; 3 = normal</span>
+
+<span class="cm">## Correlation matrix</span>
+<span class="var">num_df</span> <span class="op">&lt;-</span> mtcars <span class="op">|&gt;</span> <span class="fn">select</span>(<span class="fn">where</span>(is.numeric))
+<span class="var">cor_mat</span> <span class="op">&lt;-</span> <span class="fn">cor</span>(<span class="var">num_df</span>, use <span class="op">=</span> <span class="str">"complete.obs"</span>)
+<span class="fn">round</span>(<span class="var">cor_mat</span>, <span class="num">2</span>)
+
+<span class="fn">library</span>(<span class="pkg">corrplot</span>)
+<span class="fn">corrplot</span>(<span class="var">cor_mat</span>, method <span class="op">=</span> <span class="str">"color"</span>, type <span class="op">=</span> <span class="str">"upper"</span>,
+         tl.cex <span class="op">=</span> <span class="num">0.8</span>, addCoef.col <span class="op">=</span> <span class="str">"black"</span>, number.cex <span class="op">=</span> <span class="num">0.7</span>)</pre>
+  </div>
+</section>
+
+<!-- SECTION 11 -->
+<section id="s11">
+  <div class="section-label">Section 11</div>
+  <h2>Data Visualisation with ggplot2</h2>
+  <p>ggplot2 uses the <em>Grammar of Graphics</em> — every plot is built from layers: data, aesthetics (<code>aes</code>), geometries (<code>geom_*</code>), and themes.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">ggplot2 Visualisation Examples</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="fn">library</span>(<span class="pkg">ggplot2</span>)
+<span class="fn">library</span>(<span class="pkg">dplyr</span>)
+
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">as_tibble</span>(mtcars) <span class="op">|&gt;</span>
+  <span class="fn">mutate</span>(cyl <span class="op">=</span> <span class="fn">factor</span>(cyl))
+
+<span class="cm">## 1. HISTOGRAM — distribution of one numeric variable</span>
+<span class="fn">ggplot</span>(<span class="var">df</span>, <span class="fn">aes</span>(x <span class="op">=</span> mpg)) <span class="op">+</span>
+  <span class="fn">geom_histogram</span>(bins <span class="op">=</span> <span class="num">10</span>, fill <span class="op">=</span> <span class="str">"#79c0ff"</span>, color <span class="op">=</span> <span class="str">"white"</span>) <span class="op">+</span>
+  <span class="fn">labs</span>(title <span class="op">=</span> <span class="str">"Distribution of Miles Per Gallon"</span>, x <span class="op">=</span> <span class="str">"MPG"</span>, y <span class="op">=</span> <span class="str">"Count"</span>) <span class="op">+</span>
+  <span class="fn">theme_minimal</span>()
+
+<span class="cm">## 2. SCATTER PLOT — relationship between two variables</span>
+<span class="fn">ggplot</span>(<span class="var">df</span>, <span class="fn">aes</span>(x <span class="op">=</span> wt, y <span class="op">=</span> mpg, color <span class="op">=</span> cyl)) <span class="op">+</span>
+  <span class="fn">geom_point</span>(size <span class="op">=</span> <span class="num">3</span>, alpha <span class="op">=</span> <span class="num">0.8</span>) <span class="op">+</span>
+  <span class="fn">geom_smooth</span>(method <span class="op">=</span> <span class="str">"lm"</span>, se <span class="op">=</span> <span class="kw">TRUE</span>) <span class="op">+</span>   <span class="cm"># regression line</span>
+  <span class="fn">labs</span>(title <span class="op">=</span> <span class="str">"Weight vs MPG by Cylinders"</span>,
+       x <span class="op">=</span> <span class="str">"Weight (1000 lbs)"</span>, y <span class="op">=</span> <span class="str">"Miles/Gallon"</span>, color <span class="op">=</span> <span class="str">"Cylinders"</span>) <span class="op">+</span>
+  <span class="fn">theme_minimal</span>()
+
+<span class="cm">## 3. BAR CHART — comparing groups</span>
+<span class="var">df</span> <span class="op">|&gt;</span>
+  <span class="fn">group_by</span>(cyl) <span class="op">|&gt;</span>
+  <span class="fn">summarise</span>(mean_hp <span class="op">=</span> <span class="fn">mean</span>(hp)) <span class="op">|&gt;</span>
+  <span class="fn">ggplot</span>(<span class="fn">aes</span>(x <span class="op">=</span> cyl, y <span class="op">=</span> mean_hp, fill <span class="op">=</span> cyl)) <span class="op">+</span>
+    <span class="fn">geom_col</span>(show.legend <span class="op">=</span> <span class="kw">FALSE</span>) <span class="op">+</span>
+    <span class="fn">geom_text</span>(<span class="fn">aes</span>(label <span class="op">=</span> <span class="fn">round</span>(mean_hp, <span class="num">1</span>)), vjust <span class="op">=</span> <span class="op">-</span><span class="num">0.5</span>) <span class="op">+</span>
+    <span class="fn">labs</span>(title <span class="op">=</span> <span class="str">"Mean Horsepower by Cylinders"</span>) <span class="op">+</span>
+    <span class="fn">theme_minimal</span>()
+
+<span class="cm">## 4. BOX PLOT — distribution + outliers by group</span>
+<span class="fn">ggplot</span>(<span class="var">df</span>, <span class="fn">aes</span>(x <span class="op">=</span> cyl, y <span class="op">=</span> mpg, fill <span class="op">=</span> cyl)) <span class="op">+</span>
+  <span class="fn">geom_boxplot</span>(alpha <span class="op">=</span> <span class="num">0.7</span>, outlier.colour <span class="op">=</span> <span class="str">"red"</span>) <span class="op">+</span>
+  <span class="fn">geom_jitter</span>(width <span class="op">=</span> <span class="num">0.2</span>, alpha <span class="op">=</span> <span class="num">0.4</span>) <span class="op">+</span>   <span class="cm"># show individual points</span>
+  <span class="fn">labs</span>(title <span class="op">=</span> <span class="str">"MPG Distribution by Cylinders"</span>) <span class="op">+</span>
+  <span class="fn">theme_minimal</span>() <span class="op">+</span> <span class="fn">theme</span>(legend.position <span class="op">=</span> <span class="str">"none"</span>)
+
+<span class="cm">## 5. LINE CHART — trends over time</span>
+<span class="var">ts_df</span> <span class="op">&lt;-</span> <span class="fn">tibble</span>(
+  month <span class="op">=</span> <span class="num">1</span><span class="op">:</span><span class="num">12</span>,
+  sales <span class="op">=</span> <span class="fn">c</span>(<span class="num">120</span>,<span class="num">145</span>,<span class="num">132</span>,<span class="num">178</span>,<span class="num">190</span>,<span class="num">210</span>,<span class="num">195</span>,<span class="num">230</span>,<span class="num">220</span>,<span class="num">260</span>,<span class="num">290</span>,<span class="num">310</span>)
+)
+<span class="fn">ggplot</span>(<span class="var">ts_df</span>, <span class="fn">aes</span>(x <span class="op">=</span> month, y <span class="op">=</span> sales)) <span class="op">+</span>
+  <span class="fn">geom_line</span>(color <span class="op">=</span> <span class="str">"#f78166"</span>, linewidth <span class="op">=</span> <span class="num">1.2</span>) <span class="op">+</span>
+  <span class="fn">geom_point</span>(color <span class="op">=</span> <span class="str">"white"</span>, size <span class="op">=</span> <span class="num">2.5</span>) <span class="op">+</span>
+  <span class="fn">scale_x_continuous</span>(breaks <span class="op">=</span> <span class="num">1</span><span class="op">:</span><span class="num">12</span>) <span class="op">+</span>
+  <span class="fn">labs</span>(title <span class="op">=</span> <span class="str">"Monthly Sales Trend"</span>, x <span class="op">=</span> <span class="str">"Month"</span>, y <span class="op">=</span> <span class="str">"Sales"</span>) <span class="op">+</span>
+  <span class="fn">theme_minimal</span>()
+
+<span class="cm">## 6. FACETS — small multiples</span>
+<span class="fn">ggplot</span>(<span class="var">df</span>, <span class="fn">aes</span>(x <span class="op">=</span> wt, y <span class="op">=</span> mpg)) <span class="op">+</span>
+  <span class="fn">geom_point</span>(color <span class="op">=</span> <span class="str">"#56d364"</span>) <span class="op">+</span>
+  <span class="fn">facet_wrap</span>(<span class="op">~</span> cyl, ncol <span class="op">=</span> <span class="num">3</span>) <span class="op">+</span>          <span class="cm"># one panel per cylinder count</span>
+  <span class="fn">labs</span>(title <span class="op">=</span> <span class="str">"Weight vs MPG — Faceted by Cylinders"</span>) <span class="op">+</span>
+  <span class="fn">theme_bw</span>()
+
+<span class="cm">## 7. SAVING PLOTS</span>
+<span class="fn">ggsave</span>(<span class="str">"plots/mpg_vs_wt.png"</span>, width <span class="op">=</span> <span class="num">8</span>, height <span class="op">=</span> <span class="num">6</span>, dpi <span class="op">=</span> <span class="num">300</span>)
+<span class="fn">ggsave</span>(<span class="str">"plots/mpg_vs_wt.pdf"</span>, width <span class="op">=</span> <span class="num">8</span>, height <span class="op">=</span> <span class="num">6</span>)</pre>
+  </div>
+</section>
+
+<!-- SECTION 12 -->
+<section id="s12">
+  <div class="section-label">Section 12</div>
+  <h2>Putting It All Together — Full Pipeline</h2>
+  <p>This is a complete, realistic end-to-end analytics script — from loading raw data to producing a summary report. Copy, adapt, and run it on your own datasets.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">analytics_pipeline.R — Complete Example</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="cm">## ============================================================
+## COMPLETE DATA ANALYTICS PIPELINE IN R
+## Author: Jean Marie Nyajura
+## ============================================================</span>
+
+<span class="cm">## 0. SETUP — load packages</span>
+<span class="fn">library</span>(<span class="pkg">tidyverse</span>)
+<span class="fn">library</span>(<span class="pkg">readxl</span>)
+<span class="fn">library</span>(<span class="pkg">janitor</span>)
+<span class="fn">library</span>(<span class="pkg">skimr</span>)
+<span class="fn">library</span>(<span class="pkg">corrplot</span>)
+
+<span class="cm">## 1. LOAD DATA — try multiple formats</span>
+<span class="cm"># CSV</span>
+<span class="var">df_csv</span>  <span class="op">&lt;-</span> <span class="fn">read_csv</span>(<span class="str">"data/students.csv"</span>, show_col_types <span class="op">=</span> <span class="kw">FALSE</span>)
+<span class="cm"># Excel</span>
+<span class="var">df_xl</span>   <span class="op">&lt;-</span> <span class="fn">read_excel</span>(<span class="str">"data/scores.xlsx"</span>, sheet <span class="op">=</span> <span class="str">"Sheet1"</span>)
+<span class="cm"># For demo, we use built-in iris dataset</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">as_tibble</span>(iris)
+
+<span class="cm">## 2. CLEAN — standardise column names</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">clean_names</span>()    <span class="cm"># Sepal.Length → sepal_length</span>
+
+<span class="cm">## 3. VALIDATE — check for issues</span>
+<span class="fn">cat</span>(<span class="str">"Rows:"</span>, <span class="fn">nrow</span>(<span class="var">df</span>), <span class="str">"\nCols:"</span>, <span class="fn">ncol</span>(<span class="var">df</span>), <span class="str">"\n"</span>)
+<span class="fn">cat</span>(<span class="str">"Missing values:"</span>, <span class="fn">sum</span>(<span class="fn">is.na</span>(<span class="var">df</span>)), <span class="str">"\n"</span>)
+<span class="fn">cat</span>(<span class="str">"Duplicates:"</span>, <span class="fn">sum</span>(<span class="fn">duplicated</span>(<span class="var">df</span>)), <span class="str">"\n"</span>)
+
+<span class="cm">## 4. TRANSFORM — feature engineering</span>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="var">df</span> <span class="op">|&gt;</span>
+  <span class="fn">mutate</span>(
+    petal_ratio  <span class="op">=</span> petal_length <span class="op">/</span> petal_width,
+    sepal_area   <span class="op">=</span> sepal_length <span class="op">*</span> sepal_width,
+    large_sepal  <span class="op">=</span> sepal_length <span class="op">&gt;</span> <span class="fn">mean</span>(sepal_length)
+  )
+
+<span class="cm">## 5. SUMMARISE — group statistics</span>
+<span class="var">species_summary</span> <span class="op">&lt;-</span> <span class="var">df</span> <span class="op">|&gt;</span>
+  <span class="fn">group_by</span>(species) <span class="op">|&gt;</span>
+  <span class="fn">summarise</span>(
+    <span class="fn">across</span>(<span class="fn">where</span>(is.numeric), <span class="fn">list</span>(
+      mean <span class="op">=</span> mean, sd <span class="op">=</span> sd, min <span class="op">=</span> min, max <span class="op">=</span> max
+    ), .names <span class="op">=</span> <span class="str">"{.col}_{.fn}"</span>),
+    n <span class="op">=</span> <span class="fn">n</span>()
+  )
+
+<span class="fn">print</span>(<span class="var">species_summary</span>)
+
+<span class="cm">## 6. VISUALISE</span>
+<span class="cm"># a) Scatter — petal dimensions coloured by species</span>
+<span class="fn">ggplot</span>(<span class="var">df</span>, <span class="fn">aes</span>(x <span class="op">=</span> petal_length, y <span class="op">=</span> petal_width, color <span class="op">=</span> species)) <span class="op">+</span>
+  <span class="fn">geom_point</span>(alpha <span class="op">=</span> <span class="num">0.7</span>, size <span class="op">=</span> <span class="num">2.5</span>) <span class="op">+</span>
+  <span class="fn">geom_smooth</span>(method <span class="op">=</span> <span class="str">"lm"</span>, se <span class="op">=</span> <span class="kw">FALSE</span>) <span class="op">+</span>
+  <span class="fn">scale_color_brewer</span>(palette <span class="op">=</span> <span class="str">"Set1"</span>) <span class="op">+</span>
+  <span class="fn">labs</span>(title <span class="op">=</span> <span class="str">"Iris: Petal Length vs Width"</span>,
+       x <span class="op">=</span> <span class="str">"Petal Length (cm)"</span>, y <span class="op">=</span> <span class="str">"Petal Width (cm)"</span>) <span class="op">+</span>
+  <span class="fn">theme_minimal</span>(<span class="num">14</span>)
+
+<span class="cm"># b) Box plots — sepal length by species</span>
+<span class="fn">ggplot</span>(<span class="var">df</span>, <span class="fn">aes</span>(x <span class="op">=</span> species, y <span class="op">=</span> sepal_length, fill <span class="op">=</span> species)) <span class="op">+</span>
+  <span class="fn">geom_violin</span>(alpha <span class="op">=</span> <span class="num">0.4</span>) <span class="op">+</span>
+  <span class="fn">geom_boxplot</span>(width <span class="op">=</span> <span class="num">0.2</span>) <span class="op">+</span>
+  <span class="fn">scale_fill_brewer</span>(palette <span class="op">=</span> <span class="str">"Pastel1"</span>) <span class="op">+</span>
+  <span class="fn">labs</span>(title <span class="op">=</span> <span class="str">"Sepal Length Distribution by Species"</span>) <span class="op">+</span>
+  <span class="fn">theme_minimal</span>(<span class="num">14</span>) <span class="op">+</span> <span class="fn">theme</span>(legend.position <span class="op">=</span> <span class="str">"none"</span>)
+
+<span class="cm"># c) Correlation matrix</span>
+<span class="var">num_vars</span> <span class="op">&lt;-</span> <span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">select</span>(<span class="fn">where</span>(is.numeric))
+<span class="fn">corrplot</span>(<span class="fn">cor</span>(<span class="var">num_vars</span>), method <span class="op">=</span> <span class="str">"ellipse"</span>, type <span class="op">=</span> <span class="str">"upper"</span>)
+
+<span class="cm">## 7. EXPORT RESULTS</span>
+<span class="fn">write_csv</span>(<span class="var">species_summary</span>, <span class="str">"output/species_summary.csv"</span>)
+<span class="fn">saveRDS</span>(<span class="var">df</span>, <span class="str">"output/iris_processed.rds"</span>)
+
+<span class="fn">cat</span>(<span class="str">"\n✅ Pipeline complete! Results saved to /output/\n"</span>)</pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">🚀 Next Steps</div>
+    From here, explore: <strong>Linear &amp; Logistic Regression</strong> with <code>lm()</code> and <code>glm()</code>, <strong>Machine Learning</strong> with the <code>tidymodels</code> ecosystem, <strong>Reporting</strong> with R Markdown or Quarto, <strong>Shiny</strong> for interactive dashboards, and <strong>Bayesian Inference</strong> with <code>rstanarm</code> or <code>brms</code>.
+  </div>
+</section>
+
+</div><!-- end .container -->
+
+<footer>
+  Built for the curious analyst &nbsp;|&nbsp; R Data Analytics Guide &nbsp;|&nbsp; <span>2026 Edition</span>
+</footer>
+
+</body>
+</html> 
