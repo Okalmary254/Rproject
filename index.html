@@ -358,6 +358,35 @@
     font-size: 15px;
   }
 
+  /* PART DIVIDER */
+  .part-divider {
+    margin: 64px 0 8px;
+    padding: 36px 32px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .part-divider .part-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent4);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .part-divider h2 {
+    margin-bottom: 8px;
+  }
+  .part-divider p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 0;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   /* FOOTER */
   footer {
     text-align: center;
@@ -375,12 +404,11 @@
 <!-- HERO -->
 <div class="hero">
   <div class="hero-tag">COMPREHENSIVE GUIDE</div>
-  <h1>Introduction to<br><span>Data Analytics</span> in R</h1>
-  <p>From loading raw data to visualizing insights — a complete, practical reference for the modern R analyst.</p>
+  <h1>Introduction to<br><span>Data Analytics</span></h1>
+  <p>From loading raw data to visualizing insights — a complete, practical reference across R, Excel, and Python.</p>
   <div class="hero-meta">
-    <span>Language: <b>R</b></span>
+    <span>Languages: <b>R · Excel · Python</b></span>
     <span>Level: <b>Beginner → Intermediate</b></span>
-    <span>Topics: <b>12 Sections</b></span>
     <span>Edition: <b>2026</b></span>
   </div>
 </div>
@@ -394,16 +422,46 @@
     <li><a href="#s1">What is Data Analytics?</a></li>
     <li><a href="#s2">Setting Up Your R Environment</a></li>
     <li><a href="#s3">R Basics &amp; Data Structures</a></li>
-    <li><a href="#s4">Loading CSV Files</a></li>
-    <li><a href="#s5">Loading Excel (.xlsx) Files</a></li>
-    <li><a href="#s6">Loading Text (.txt) Files</a></li>
-    <li><a href="#s7">Loading JSON &amp; Other Formats</a></li>
-    <li><a href="#s8">Data Exploration &amp; EDA</a></li>
-    <li><a href="#s9">Data Cleaning &amp; Wrangling</a></li>
-    <li><a href="#s10">Descriptive Statistics</a></li>
-    <li><a href="#s11">Data Visualization</a></li>
-    <li><a href="#s12">Putting It All Together</a></li>
+    <li><a href="#s4">Control Flow &amp; Functions</a></li>
+    <li><a href="#s5">Strings &amp; Regular Expressions</a></li>
+    <li><a href="#s6">Working with Dates and Times</a></li>
+    <li><a href="#s7">The Apply Family &amp; Functional Programming</a></li>
+    <li><a href="#s8">Loading CSV Files</a></li>
+    <li><a href="#s9">Loading Excel Files in R</a></li>
+    <li><a href="#s10">Loading Text Files</a></li>
+    <li><a href="#s11">Loading JSON &amp; Other Formats</a></li>
+    <li><a href="#s12">Data Exploration &amp; EDA</a></li>
+    <li><a href="#s13">Data Cleaning &amp; Wrangling (dplyr)</a></li>
+    <li><a href="#s14">Descriptive Statistics</a></li>
+    <li><a href="#s15">Statistical Modelling in R</a></li>
+    <li><a href="#s16">Data Visualisation with ggplot2</a></li>
+    <li><a href="#s17">Full R Pipeline Example</a></li>
+    <li><a href="#s18">Excel Fundamentals for Analysts</a></li>
+    <li><a href="#s19">Core Formulas &amp; Functions</a></li>
+    <li><a href="#s20">Lookup &amp; Reference Functions</a></li>
+    <li><a href="#s21">PivotTables &amp; PivotCharts</a></li>
+    <li><a href="#s22">Power Query in Excel</a></li>
+    <li><a href="#s23">Statistical Analysis in Excel</a></li>
+    <li><a href="#s24">Validation, Formatting &amp; Dashboards</a></li>
+    <li><a href="#s25">Setting Up Python for Analysis</a></li>
+    <li><a href="#s26">NumPy Fundamentals</a></li>
+    <li><a href="#s27">Loading Data with pandas</a></li>
+    <li><a href="#s28">Cleaning &amp; Wrangling with pandas</a></li>
+    <li><a href="#s29">EDA in Python</a></li>
+    <li><a href="#s30">Visualisation with Matplotlib &amp; Seaborn</a></li>
+    <li><a href="#s31">Statistics with SciPy &amp; statsmodels</a></li>
+    <li><a href="#s32">Intro to scikit-learn</a></li>
+    <li><a href="#s33">Full Python Pipeline Example</a></li>
+    <li><a href="#s34">R vs Excel vs Python</a></li>
+    <li><a href="#s35">Next Steps</a></li>
   </ol>
+</div>
+
+<!-- PART I DIVIDER -->
+<div class="part-divider">
+  <div class="part-label">Part I</div>
+  <h2>Data Analytics in R</h2>
+  <p>R is built for statistics. We start from first principles and work up to full modelling and visualisation pipelines.</p>
 </div>
 
 <!-- SECTION 1 -->
@@ -435,15 +493,20 @@
     </div>
   </div>
 
-  <p><strong>Why R?</strong> R was built specifically for statistical computing and data analysis. It has a vast ecosystem (CRAN has 20,000+ packages), is free and open-source, and is the dominant language in academia, biostatistics, survey analysis, and data science.</p>
+  <p><strong>Why three tools in this guide?</strong> Real analytics work rarely lives in just one language. R was built specifically for statistical computing (CRAN has 20,000+ packages) and dominates academia, biostatistics, and survey analysis. Excel remains the universal language of business: it is on every analyst's desk, requires no installation, and is unbeatable for quick ad-hoc work and stakeholder-facing reports. Python is the generalist's tool: it scales from a five-line script to a production machine learning pipeline, and it is the bridge between analytics and software engineering. Knowing all three makes you dangerous in any organisation.</p>
 
-  <p>The typical analytics workflow follows this pipeline:</p>
+  <p>The typical analytics workflow follows this pipeline, and it is identical no matter which tool you use:</p>
   <div class="step-row"><span class="step">1</span><div><strong>Import</strong> — load your data from files, databases, or APIs.</div></div>
   <div class="step-row"><span class="step">2</span><div><strong>Tidy</strong> — restructure data so every column is a variable, every row an observation.</div></div>
   <div class="step-row"><span class="step">3</span><div><strong>Transform</strong> — filter, aggregate, create new variables.</div></div>
   <div class="step-row"><span class="step">4</span><div><strong>Visualise</strong> — plot data to reveal patterns.</div></div>
   <div class="step-row"><span class="step">5</span><div><strong>Model</strong> — apply statistical or machine learning models.</div></div>
   <div class="step-row"><span class="step">6</span><div><strong>Communicate</strong> — report findings clearly.</div></div>
+
+  <div class="callout info">
+    <div class="callout-title">📘 How This Guide Is Organised</div>
+    Part I covers R end-to-end. Part II covers the Excel skills every analyst needs, even if you live in code most of the day. Part III covers Python's data stack (NumPy, pandas, Matplotlib, scikit-learn). Part IV compares all three directly so you know which tool to reach for and when.
+  </div>
 </section>
 
 <!-- SECTION 2 -->
@@ -493,7 +556,9 @@ R --version</pre>
   <span class="str">"httr"</span>,         <span class="cm"># HTTP requests for API data</span>
   <span class="str">"lubridate"</span>,    <span class="cm"># date-time manipulation</span>
   <span class="str">"stringr"</span>,      <span class="cm"># string manipulation (in tidyverse)</span>
-  <span class="str">"corrplot"</span>      <span class="cm"># correlation matrix visualisation</span>
+  <span class="str">"corrplot"</span>,     <span class="cm"># correlation matrix visualisation</span>
+  <span class="str">"broom"</span>,        <span class="cm"># tidy model output</span>
+  <span class="str">"tidymodels"</span>    <span class="cm"># modelling framework</span>
 ))
 
 <span class="cm"># Load the core tidyverse (loads 8 packages at once)</span>
@@ -504,6 +569,9 @@ R --version</pre>
     <div class="callout-title">📘 Pro Tip</div>
     Installing <code>tidyverse</code> gives you <code>readr</code>, <code>dplyr</code>, <code>ggplot2</code>, <code>tidyr</code>, <code>purrr</code>, <code>tibble</code>, <code>stringr</code>, and <code>forcats</code> all at once. This is your single most important install.
   </div>
+
+  <h3>RStudio Layout &amp; Projects</h3>
+  <p>RStudio splits into four panes: the <strong>Script Editor</strong> (top-left) for writing reusable <code>.R</code> files, the <strong>Console</strong> (bottom-left) for running commands interactively, the <strong>Environment/History</strong> pane (top-right) to inspect loaded objects, and the <strong>Files/Plots/Packages/Help</strong> pane (bottom-right). Always work inside an <strong>RStudio Project</strong> (<code>File &gt; New Project</code>) — it pins your working directory automatically, so file paths like <code>"data/students.csv"</code> work regardless of which machine you run the script on.</p>
 </section>
 
 <!-- SECTION 3 -->
@@ -538,7 +606,10 @@ R --version</pre>
 
 <span class="cm"># Date</span>
 <span class="var">today</span>   <span class="op">&lt;-</span> <span class="fn">Sys.Date</span>()
-<span class="fn">class</span>(<span class="var">today</span>)    <span class="cm"># "Date"</span></pre>
+<span class="fn">class</span>(<span class="var">today</span>)    <span class="cm"># "Date"</span>
+
+<span class="cm"># Complex and raw exist too, but are rarely needed in analytics work</span>
+<span class="fn">typeof</span>(<span class="num">1</span><span class="op">+</span><span class="num">2</span>i)    <span class="cm"># "complex"</span></pre>
   </div>
 
   <h3>Key Data Structures</h3>
@@ -582,11 +653,264 @@ R --version</pre>
 <span class="var">mat</span> <span class="op">&lt;-</span> <span class="fn">matrix</span>(<span class="num">1</span><span class="op">:</span><span class="num">9</span>, nrow <span class="op">=</span> <span class="num">3</span>, ncol <span class="op">=</span> <span class="num">3</span>)
 <span class="var">mat</span>[<span class="num">2</span>, <span class="num">3</span>]  <span class="cm"># element at row 2, col 3</span></pre>
   </div>
+
+  <h4>Subsetting Cheatsheet</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Operator</th><th>Returns</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>[ ]</code></td><td>Same type, can return multiple elements</td><td><code>df[1:3, ]</code></td></tr>
+        <tr><td><code>[[ ]]</code></td><td>A single element, simplified</td><td><code>list[[2]]</code></td></tr>
+        <tr><td><code>$</code></td><td>A single named element</td><td><code>df$score</code></td></tr>
+        <tr><td><code>$&lt;name&gt;</code> + tab</td><td>RStudio autocomplete on column names</td><td><code>df$sc&lt;TAB&gt;</code></td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <!-- SECTION 4 -->
 <section id="s4">
   <div class="section-label">Section 04</div>
+  <h2>Control Flow &amp; Functions</h2>
+  <p>Analytics scripts are not just data wrangling one-liners — eventually you write reusable logic. R's control structures look familiar if you know any C-style language.</p>
+
+  <h3>Conditionals</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">if / else / ifelse / case_when</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="var">score</span> <span class="op">&lt;-</span> <span class="num">68</span>
+
+<span class="kw">if</span> (<span class="var">score</span> <span class="op">&gt;=</span> <span class="num">70</span>) {
+  <span class="fn">print</span>(<span class="str">"Distinction"</span>)
+} <span class="kw">else if</span> (<span class="var">score</span> <span class="op">&gt;=</span> <span class="num">50</span>) {
+  <span class="fn">print</span>(<span class="str">"Pass"</span>)
+} <span class="kw">else</span> {
+  <span class="fn">print</span>(<span class="str">"Fail"</span>)
+}
+
+<span class="cm"># Vectorised single-condition: ifelse()</span>
+<span class="var">grades</span> <span class="op">&lt;-</span> <span class="fn">c</span>(<span class="num">45</span>, <span class="num">72</span>, <span class="num">88</span>, <span class="num">39</span>)
+<span class="fn">ifelse</span>(<span class="var">grades</span> <span class="op">&gt;=</span> <span class="num">50</span>, <span class="str">"Pass"</span>, <span class="str">"Fail"</span>)
+
+<span class="cm"># Vectorised multi-condition: dplyr::case_when() — far more readable</span>
+<span class="fn">library</span>(<span class="pkg">dplyr</span>)
+<span class="fn">case_when</span>(
+  <span class="var">grades</span> <span class="op">&gt;=</span> <span class="num">80</span> <span class="op">~</span> <span class="str">"A"</span>,
+  <span class="var">grades</span> <span class="op">&gt;=</span> <span class="num">70</span> <span class="op">~</span> <span class="str">"B"</span>,
+  <span class="var">grades</span> <span class="op">&gt;=</span> <span class="num">50</span> <span class="op">~</span> <span class="str">"C"</span>,
+  <span class="kw">TRUE</span>          <span class="op">~</span> <span class="str">"F"</span>
+)</pre>
+  </div>
+
+  <h3>Loops vs Vectorisation</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">for / while — and why you usually shouldn't</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="cm"># for loop — works, but slow and verbose for big data</span>
+<span class="var">total</span> <span class="op">&lt;-</span> <span class="num">0</span>
+<span class="kw">for</span> (<span class="var">x</span> <span class="kw">in</span> <span class="num">1</span><span class="op">:</span><span class="num">10</span>) {
+  <span class="var">total</span> <span class="op">&lt;-</span> <span class="var">total</span> <span class="op">+</span> <span class="var">x</span>
+}
+<span class="var">total</span>   <span class="cm"># 55</span>
+
+<span class="cm"># while loop</span>
+<span class="var">n</span> <span class="op">&lt;-</span> <span class="num">1</span>
+<span class="kw">while</span> (<span class="var">n</span> <span class="op">&lt;</span> <span class="num">5</span>) {
+  <span class="fn">print</span>(<span class="var">n</span>)
+  <span class="var">n</span> <span class="op">&lt;-</span> <span class="var">n</span> <span class="op">+</span> <span class="num">1</span>
+}
+
+<span class="cm"># R is vectorised — the same sum is instant and idiomatic with no loop at all</span>
+<span class="fn">sum</span>(<span class="num">1</span><span class="op">:</span><span class="num">10</span>)   <span class="cm"># 55, and 100x faster on large vectors</span></pre>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠️ Note</div>
+    In R, reach for vectorised operations (<code>sum()</code>, <code>mean()</code>, arithmetic on whole columns) or the apply family (Section 7) before writing a <code>for</code> loop. Loops over large data frames are a common source of painfully slow scripts.
+  </div>
+
+  <h3>Writing Functions</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Custom Functions</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="cm"># Basic function with a default argument</span>
+<span class="var">z_score</span> <span class="op">&lt;-</span> <span class="kw">function</span>(<span class="var">x</span>, <span class="var">na_rm</span> <span class="op">=</span> <span class="kw">TRUE</span>) {
+  (<span class="var">x</span> <span class="op">-</span> <span class="fn">mean</span>(<span class="var">x</span>, na.rm <span class="op">=</span> <span class="var">na_rm</span>)) <span class="op">/</span> <span class="fn">sd</span>(<span class="var">x</span>, na.rm <span class="op">=</span> <span class="var">na_rm</span>)
+}
+<span class="fn">z_score</span>(<span class="fn">c</span>(<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>))
+
+<span class="cm"># Functions that return multiple values via a list</span>
+<span class="var">summary_stats</span> <span class="op">&lt;-</span> <span class="kw">function</span>(<span class="var">x</span>) {
+  <span class="fn">list</span>(
+    mean   <span class="op">=</span> <span class="fn">mean</span>(<span class="var">x</span>),
+    sd     <span class="op">=</span> <span class="fn">sd</span>(<span class="var">x</span>),
+    median <span class="op">=</span> <span class="fn">median</span>(<span class="var">x</span>)
+  )
+}
+<span class="var">result</span> <span class="op">&lt;-</span> <span class="fn">summary_stats</span>(<span class="fn">c</span>(<span class="num">4</span>, <span class="num">8</span>, <span class="num">15</span>, <span class="num">16</span>, <span class="num">23</span>, <span class="num">42</span>))
+<span class="var">result</span><span class="op">$</span>mean
+
+<span class="cm"># The pipe operator chains function calls left-to-right (base R |> or magrittr %>%)</span>
+<span class="fn">c</span>(<span class="num">4</span>, <span class="num">8</span>, <span class="num">15</span>, <span class="num">16</span>, <span class="num">23</span>, <span class="num">42</span>) <span class="op">|&gt;</span> <span class="fn">mean</span>() <span class="op">|&gt;</span> <span class="fn">round</span>(<span class="num">1</span>)</pre>
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+<section id="s5">
+  <div class="section-label">Section 05</div>
+  <h2>Strings &amp; Regular Expressions</h2>
+  <p>Real-world data is messy text: inconsistent capitalisation, stray whitespace, embedded codes. The <code>stringr</code> package (loaded with tidyverse) gives every function a consistent <code>str_*</code> prefix.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">stringr Essentials</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="fn">library</span>(<span class="pkg">stringr</span>)
+
+<span class="var">x</span> <span class="op">&lt;-</span> <span class="str">"  Jean Marie Nyajura  "</span>
+
+<span class="fn">str_trim</span>(<span class="var">x</span>)              <span class="cm"># remove leading/trailing whitespace</span>
+<span class="fn">str_to_lower</span>(<span class="var">x</span>)          <span class="cm"># "  jean marie nyajura  "</span>
+<span class="fn">str_to_title</span>(<span class="fn">str_trim</span>(<span class="var">x</span>))  <span class="cm"># "Jean Marie Nyajura"</span>
+<span class="fn">str_length</span>(<span class="var">x</span>)           <span class="cm"># character count, including spaces</span>
+<span class="fn">str_detect</span>(<span class="var">x</span>, <span class="str">"Marie"</span>) <span class="cm"># TRUE — does the pattern exist?</span>
+<span class="fn">str_replace</span>(<span class="var">x</span>, <span class="str">"Marie"</span>, <span class="str">"M."</span>)       <span class="cm"># first match only</span>
+<span class="fn">str_replace_all</span>(<span class="str">"a-b-c"</span>, <span class="str">"-"</span>, <span class="str">"_"</span>)    <span class="cm"># every match</span>
+<span class="fn">str_split</span>(<span class="fn">str_trim</span>(<span class="var">x</span>), <span class="str">" "</span>)     <span class="cm"># list of c("Jean","Marie","Nyajura")</span>
+<span class="fn">str_c</span>(<span class="str">"Score:"</span>, <span class="num">92</span>, sep <span class="op">=</span> <span class="str">" "</span>)     <span class="cm"># concatenate: "Score: 92"</span>
+<span class="fn">str_pad</span>(<span class="str">"7"</span>, width <span class="op">=</span> <span class="num">3</span>, pad <span class="op">=</span> <span class="str">"0"</span>) <span class="cm"># "007"</span>
+<span class="fn">str_sub</span>(<span class="str">"2026-06-16"</span>, <span class="num">1</span>, <span class="num">4</span>)        <span class="cm"># "2026" — substring</span></pre>
+  </div>
+
+  <h3>Regular Expressions</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Pattern Matching with Regex</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="var">emails</span> <span class="op">&lt;-</span> <span class="fn">c</span>(<span class="str">"jean@circ.edu"</span>, <span class="str">"not-an-email"</span>, <span class="str">"info@lynqiq.com"</span>)
+
+<span class="cm"># Validate email format</span>
+<span class="fn">str_detect</span>(<span class="var">emails</span>, <span class="str">"^[\\w.+-]+@[\\w-]+\\.[a-z]{2,}$"</span>)
+
+<span class="cm"># Extract all digits from a string</span>
+<span class="fn">str_extract_all</span>(<span class="str">"Phone: 0743874690 ext 12"</span>, <span class="str">"\\d+"</span>)
+
+<span class="cm"># Extract a capture group (everything before the @)</span>
+<span class="fn">str_match</span>(<span class="str">"jean@circ.edu"</span>, <span class="str">"^(.+)@"</span>)[,<span class="num">2</span>]   <span class="cm"># "jean"</span>
+
+<span class="cm"># Common regex tokens</span>
+<span class="cm"># \\d  digit        \\w  word char     \\s  whitespace</span>
+<span class="cm"># ^    start         $    end          .*   anything, any length</span>
+<span class="cm"># +    one or more   *    zero or more  ?    zero or one</span>
+<span class="cm"># [ ]  character set {n} exactly n times</span></pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ Best Practice</div>
+    Use <code>str_detect()</code> inside <code>filter()</code> and <code>str_replace_all()</code> inside <code>mutate()</code> to clean text columns as part of a normal dplyr pipeline, rather than writing separate loops.
+  </div>
+</section>
+
+<!-- SECTION 6 -->
+<section id="s6">
+  <div class="section-label">Section 06</div>
+  <h2>Working with Dates and Times</h2>
+  <p>Dates are notoriously fiddly across every language. R's <code>lubridate</code> package (part of tidyverse) removes almost all of the pain.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">lubridate Essentials</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="fn">library</span>(<span class="pkg">lubridate</span>)
+
+<span class="cm"># Parsing dates from text — letter order matches the text order</span>
+<span class="fn">ymd</span>(<span class="str">"2026-06-16"</span>)        <span class="cm"># year-month-day</span>
+<span class="fn">dmy</span>(<span class="str">"16/06/2026"</span>)        <span class="cm"># day-month-year</span>
+<span class="fn">mdy</span>(<span class="str">"June 16, 2026"</span>)     <span class="cm"># month-day-year</span>
+<span class="fn">ymd_hms</span>(<span class="str">"2026-06-16 14:30:00"</span>)  <span class="cm"># with time</span>
+
+<span class="cm"># Extracting components</span>
+<span class="var">d</span> <span class="op">&lt;-</span> <span class="fn">ymd</span>(<span class="str">"2026-06-16"</span>)
+<span class="fn">year</span>(<span class="var">d</span>); <span class="fn">month</span>(<span class="var">d</span>); <span class="fn">day</span>(<span class="var">d</span>); <span class="fn">wday</span>(<span class="var">d</span>, label <span class="op">=</span> <span class="kw">TRUE</span>)  <span class="cm"># "Tue"</span>
+
+<span class="cm"># Arithmetic with dates</span>
+<span class="var">d</span> <span class="op">+</span> <span class="fn">days</span>(<span class="num">30</span>)                 <span class="cm"># 30 days later</span>
+<span class="var">d</span> <span class="op">+</span> <span class="fn">months</span>(<span class="num">3</span>)               <span class="cm"># 3 months later</span>
+<span class="fn">interval</span>(<span class="fn">ymd</span>(<span class="str">"2023-09-01"</span>), <span class="var">d</span>) <span class="op">/</span> <span class="fn">years</span>(<span class="num">1</span>)  <span class="cm"># years elapsed</span>
+
+<span class="cm"># Rounding to the nearest period — useful for time-series aggregation</span>
+<span class="fn">floor_date</span>(<span class="var">d</span>, <span class="str">"month"</span>)     <span class="cm"># first day of the month</span>
+<span class="fn">ceiling_date</span>(<span class="var">d</span>, <span class="str">"month"</span>)   <span class="cm"># first day of next month</span></pre>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠️ Common Trap</div>
+    Never parse dates with <code>as.Date(x, format = ...)</code> on messy real-world text if you can avoid it. <code>lubridate::ymd()</code>/<code>dmy()</code>/<code>mdy()</code> are far more forgiving of separators (<code>-</code>, <code>/</code>, spaces) and will warn you cleanly when parsing fails instead of silently returning <code>NA</code>.
+  </div>
+</section>
+
+<!-- SECTION 7 -->
+<section id="s7">
+  <div class="section-label">Section 07</div>
+  <h2>The Apply Family &amp; Functional Programming</h2>
+  <p>Before <code>dplyr</code> existed, R analysts used the <strong>apply family</strong> to avoid loops. They are still everywhere in base-R code and essential to understand.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">sapply, lapply, mapply, purrr::map</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="cm"># sapply — apply a function over a vector/list, simplify to vector</span>
+<span class="fn">sapply</span>(<span class="num">1</span><span class="op">:</span><span class="num">5</span>, <span class="kw">function</span>(<span class="var">x</span>) <span class="var">x</span><span class="op">^</span><span class="num">2</span>)   <span class="cm"># 1 4 9 16 25</span>
+
+<span class="cm"># lapply — same idea but always returns a list (safer for mixed output)</span>
+<span class="fn">lapply</span>(<span class="num">1</span><span class="op">:</span><span class="num">3</span>, <span class="kw">function</span>(<span class="var">x</span>) <span class="var">x</span> <span class="op">*</span> <span class="num">10</span>)
+
+<span class="cm"># apply — apply over rows (MARGIN=1) or columns (MARGIN=2) of a matrix</span>
+<span class="var">mat</span> <span class="op">&lt;-</span> <span class="fn">matrix</span>(<span class="num">1</span><span class="op">:</span><span class="num">6</span>, nrow <span class="op">=</span> <span class="num">2</span>)
+<span class="fn">apply</span>(<span class="var">mat</span>, <span class="num">1</span>, <span class="fn">sum</span>)    <span class="cm"># row sums</span>
+<span class="fn">apply</span>(<span class="var">mat</span>, <span class="num">2</span>, <span class="fn">mean</span>)   <span class="cm"># column means</span>
+
+<span class="cm"># mapply — apply over multiple vectors in parallel</span>
+<span class="fn">mapply</span>(<span class="kw">function</span>(<span class="var">x</span>, <span class="var">y</span>) <span class="var">x</span> <span class="op">+</span> <span class="var">y</span>, <span class="num">1</span><span class="op">:</span><span class="num">3</span>, <span class="num">4</span><span class="op">:</span><span class="num">6</span>)   <span class="cm"># 5 7 9</span>
+
+<span class="cm"># purrr::map — tidyverse equivalent, type-stable variants available</span>
+<span class="fn">library</span>(<span class="pkg">purrr</span>)
+<span class="fn">map</span>(<span class="num">1</span><span class="op">:</span><span class="num">3</span>, <span class="op">~</span> <span class="var">.x</span> <span class="op">^</span> <span class="num">2</span>)        <span class="cm"># returns a list</span>
+<span class="fn">map_dbl</span>(<span class="num">1</span><span class="op">:</span><span class="num">3</span>, <span class="op">~</span> <span class="var">.x</span> <span class="op">^</span> <span class="num">2</span>)    <span class="cm"># returns a numeric vector — type-safe</span>
+<span class="fn">map_chr</span>(<span class="num">1</span><span class="op">:</span><span class="num">3</span>, <span class="op">~</span> <span class="fn">paste0</span>(<span class="str">"item"</span>, <span class="var">.x</span>))
+
+<span class="cm"># Applying a function to every column of a data frame</span>
+<span class="fn">sapply</span>(mtcars, <span class="fn">mean</span>)
+<span class="cm"># Tidyverse equivalent inside a pipeline: across() — see Section 13</span></pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ When to Use What</div>
+    Use <code>dplyr::across()</code> when transforming columns of a data frame inside a pipeline. Reach for <code>purrr::map_*()</code> when iterating over lists of models, file paths, or API responses. Use base <code>sapply()</code>/<code>lapply()</code> for quick one-off scripts where you don't want to load extra packages.
+  </div>
+</section>
+
+
+<!-- SECTION 8 -->
+<section id="s8">
+  <div class="section-label">Section 08</div>
   <h2>Loading CSV Files</h2>
   <p>CSV (Comma-Separated Values) is the most common flat-file format in data analytics. R gives you multiple ways to load them — choose based on file size and preference.</p>
 
@@ -701,10 +1025,10 @@ R --version</pre>
   </div>
 </section>
 
-<!-- SECTION 5 -->
-<section id="s5">
-  <div class="section-label">Section 05</div>
-  <h2>Loading Excel (.xlsx / .xls) Files</h2>
+<!-- SECTION 9 -->
+<section id="s9">
+  <div class="section-label">Section 09</div>
+  <h2>Loading Excel (.xlsx / .xls) Files in R</h2>
   <p>Excel files are ubiquitous in business and government. R has several packages to handle them — each with distinct strengths.</p>
 
   <h3>readxl — Simple &amp; Reliable</h3>
@@ -767,11 +1091,12 @@ R --version</pre>
 <span class="cm"># Write a basic Excel file</span>
 <span class="fn">write.xlsx</span>(<span class="var">df</span>, <span class="str">"output/results.xlsx"</span>, rowNames <span class="op">=</span> <span class="kw">FALSE</span>)
 
-<span class="cm"># Write multiple data frames to separate sheets</span>
+<span class="cm"># Write multiple data frames to separate sheets, with a styled header row</span>
 <span class="var">wb</span> <span class="op">&lt;-</span> <span class="fn">createWorkbook</span>()
 <span class="fn">addWorksheet</span>(<span class="var">wb</span>, <span class="str">"Students"</span>)
 <span class="fn">addWorksheet</span>(<span class="var">wb</span>, <span class="str">"Summary"</span>)
-<span class="fn">writeData</span>(<span class="var">wb</span>, sheet <span class="op">=</span> <span class="str">"Students"</span>, x <span class="op">=</span> <span class="var">df</span>)
+<span class="fn">writeData</span>(<span class="var">wb</span>, sheet <span class="op">=</span> <span class="str">"Students"</span>, x <span class="op">=</span> <span class="var">df</span>,
+          headerStyle <span class="op">=</span> <span class="fn">createStyle</span>(textDecoration <span class="op">=</span> <span class="str">"bold"</span>, fgFill <span class="op">=</span> <span class="str">"#D9E1F2"</span>))
 <span class="fn">writeData</span>(<span class="var">wb</span>, sheet <span class="op">=</span> <span class="str">"Summary"</span>, x <span class="op">=</span> <span class="var">df_summary</span>)
 <span class="fn">saveWorkbook</span>(<span class="var">wb</span>, <span class="str">"output/multi_sheet.xlsx"</span>, overwrite <span class="op">=</span> <span class="kw">TRUE</span>)</pre>
   </div>
@@ -782,9 +1107,9 @@ R --version</pre>
   </div>
 </section>
 
-<!-- SECTION 6 -->
-<section id="s6">
-  <div class="section-label">Section 06</div>
+<!-- SECTION 10 -->
+<section id="s10">
+  <div class="section-label">Section 10</div>
   <h2>Loading Text (.txt) &amp; Other Delimited Files</h2>
   <p>Plain text files come in many shapes: fixed-width columns, tab-delimited, pipe-delimited, or free-form. R handles all of them.</p>
 
@@ -826,9 +1151,9 @@ R --version</pre>
   </div>
 </section>
 
-<!-- SECTION 7 -->
-<section id="s7">
-  <div class="section-label">Section 07</div>
+<!-- SECTION 11 -->
+<section id="s11">
+  <div class="section-label">Section 11</div>
   <h2>Loading JSON, SPSS, Stata, SAS, RDS &amp; More</h2>
 
   <h3>JSON Files</h3>
@@ -945,9 +1270,9 @@ R --version</pre>
   </div>
 </section>
 
-<!-- SECTION 8 -->
-<section id="s8">
-  <div class="section-label">Section 08</div>
+<!-- SECTION 12 -->
+<section id="s12">
+  <div class="section-label">Section 12</div>
   <h2>Data Exploration &amp; EDA</h2>
   <p>Exploratory Data Analysis (EDA) is the first thing you do after loading data. The goal is to understand the shape, quality, and characteristics of your dataset before any modelling.</p>
 
@@ -997,13 +1322,21 @@ R --version</pre>
 <span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">count</span>(cyl, sort <span class="op">=</span> <span class="kw">TRUE</span>)     <span class="cm"># tidyverse frequency count</span>
 
 <span class="cm">## --- COLUMN NAMES CLEANING (janitor) ---</span>
-<span class="var">df</span> <span class="op">&lt;-</span> <span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">clean_names</span>()          <span class="cm"># makes names snake_case, no spaces</span></pre>
+<span class="var">df</span> <span class="op">&lt;-</span> <span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">clean_names</span>()          <span class="cm"># makes names snake_case, no spaces</span>
+
+<span class="cm">## --- OUTLIER SCAN ---</span>
+<span class="cm"># Quick IQR-based outlier flag for every numeric column</span>
+<span class="var">df</span> <span class="op">|&gt;</span>
+  <span class="fn">summarise</span>(<span class="fn">across</span>(<span class="fn">where</span>(is.numeric), <span class="op">~</span> <span class="fn">sum</span>(
+    <span class="var">.x</span> <span class="op">&lt;</span> <span class="fn">quantile</span>(<span class="var">.x</span>, <span class="num">.25</span>) <span class="op">-</span> <span class="num">1.5</span> <span class="op">*</span> <span class="fn">IQR</span>(<span class="var">.x</span>) <span class="op">|</span>
+    <span class="var">.x</span> <span class="op">&gt;</span> <span class="fn">quantile</span>(<span class="var">.x</span>, <span class="num">.75</span>) <span class="op">+</span> <span class="num">1.5</span> <span class="op">*</span> <span class="fn">IQR</span>(<span class="var">.x</span>)
+  )))</pre>
   </div>
 </section>
 
-<!-- SECTION 9 -->
-<section id="s9">
-  <div class="section-label">Section 09</div>
+<!-- SECTION 13 -->
+<section id="s13">
+  <div class="section-label">Section 13</div>
   <h2>Data Cleaning &amp; Wrangling with dplyr</h2>
   <p><code>dplyr</code> is the backbone of tidyverse data manipulation. Its six core verbs cover 90% of what you'll ever need to do to a dataset.</p>
 
@@ -1036,6 +1369,9 @@ R --version</pre>
   cyl_f  <span class="op">=</span> <span class="fn">factor</span>(cyl)                    <span class="cm"># convert to factor</span>
 )
 
+<span class="cm"># mutate(across()) — apply the same transformation to many columns at once</span>
+<span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">mutate</span>(<span class="fn">across</span>(<span class="fn">where</span>(is.numeric), <span class="op">~</span> <span class="fn">round</span>(<span class="var">.x</span>, <span class="num">1</span>)))
+
 <span class="cm">## 4. SUMMARISE — aggregate to summary statistics</span>
 <span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">summarise</span>(
   mean_mpg <span class="op">=</span> <span class="fn">mean</span>(mpg),
@@ -1053,6 +1389,12 @@ R --version</pre>
     max_wt   <span class="op">=</span> <span class="fn">max</span>(wt)
   ) <span class="op">|&gt;</span>
   <span class="fn">arrange</span>(<span class="fn">desc</span>(mean_mpg))              <span class="cm"># 6. ARRANGE — sort</span>
+
+<span class="cm">## --- WINDOW FUNCTIONS WITHIN GROUPS ---</span>
+<span class="var">df</span> <span class="op">|&gt;</span>
+  <span class="fn">group_by</span>(cyl) <span class="op">|&gt;</span>
+  <span class="fn">mutate</span>(rank_in_group <span class="op">=</span> <span class="fn">row_number</span>(<span class="fn">desc</span>(mpg))) <span class="op">|&gt;</span>
+  <span class="fn">ungroup</span>()
 
 <span class="cm">## --- HANDLING MISSING VALUES ---</span>
 <span class="cm"># Drop rows with any NA</span>
@@ -1080,13 +1422,14 @@ R --version</pre>
 <span class="cm">## --- JOINS ---</span>
 <span class="var">df_left</span>  <span class="op">&lt;-</span> <span class="fn">left_join</span>(<span class="var">df_a</span>, <span class="var">df_b</span>, by <span class="op">=</span> <span class="str">"id"</span>)
 <span class="var">df_inner</span> <span class="op">&lt;-</span> <span class="fn">inner_join</span>(<span class="var">df_a</span>, <span class="var">df_b</span>, by <span class="op">=</span> <span class="str">"id"</span>)
-<span class="var">df_full</span>  <span class="op">&lt;-</span> <span class="fn">full_join</span>(<span class="var">df_a</span>, <span class="var">df_b</span>, by <span class="op">=</span> <span class="str">"id"</span>)</pre>
+<span class="var">df_full</span>  <span class="op">&lt;-</span> <span class="fn">full_join</span>(<span class="var">df_a</span>, <span class="var">df_b</span>, by <span class="op">=</span> <span class="str">"id"</span>)
+<span class="var">df_anti</span>  <span class="op">&lt;-</span> <span class="fn">anti_join</span>(<span class="var">df_a</span>, <span class="var">df_b</span>, by <span class="op">=</span> <span class="str">"id"</span>)   <span class="cm"># rows in A with no match in B</span></pre>
   </div>
 </section>
 
-<!-- SECTION 10 -->
-<section id="s10">
-  <div class="section-label">Section 10</div>
+<!-- SECTION 14 -->
+<section id="s14">
+  <div class="section-label">Section 14</div>
   <h2>Descriptive Statistics</h2>
   <p>After cleaning, characterise your data quantitatively before modelling.</p>
 
@@ -1134,9 +1477,109 @@ R --version</pre>
   </div>
 </section>
 
-<!-- SECTION 11 -->
-<section id="s11">
-  <div class="section-label">Section 11</div>
+<!-- SECTION 15 -->
+<section id="s15">
+  <div class="section-label">Section 15</div>
+  <h2>Statistical Modelling in R</h2>
+  <p>R's modelling syntax is consistent across almost every test and model: a <strong>formula</strong> (<code>response ~ predictors</code>) plus a data frame. Master this pattern once and it transfers everywhere.</p>
+
+  <h3>Hypothesis Testing</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">t-tests, Chi-Square, ANOVA</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="var">df</span> <span class="op">&lt;-</span> <span class="fn">as_tibble</span>(mtcars) <span class="op">|&gt;</span> <span class="fn">mutate</span>(am <span class="op">=</span> <span class="fn">factor</span>(am, labels <span class="op">=</span> <span class="fn">c</span>(<span class="str">"auto"</span>,<span class="str">"manual"</span>)))
+
+<span class="cm">## One-sample t-test — is mean mpg different from 20?</span>
+<span class="fn">t.test</span>(<span class="var">df</span><span class="op">$</span>mpg, mu <span class="op">=</span> <span class="num">20</span>)
+
+<span class="cm">## Two-sample t-test — does transmission type affect mpg?</span>
+<span class="fn">t.test</span>(mpg <span class="op">~</span> am, data <span class="op">=</span> <span class="var">df</span>)
+
+<span class="cm">## Chi-square test of independence — two categorical variables</span>
+<span class="var">tab</span> <span class="op">&lt;-</span> <span class="fn">table</span>(<span class="var">df</span><span class="op">$</span>am, <span class="var">df</span><span class="op">$</span>vs)
+<span class="fn">chisq.test</span>(<span class="var">tab</span>)
+
+<span class="cm">## One-way ANOVA — mpg across cylinder groups (3+ groups)</span>
+<span class="var">model_aov</span> <span class="op">&lt;-</span> <span class="fn">aov</span>(mpg <span class="op">~</span> <span class="fn">factor</span>(cyl), data <span class="op">=</span> <span class="var">df</span>)
+<span class="fn">summary</span>(<span class="var">model_aov</span>)
+<span class="fn">TukeyHSD</span>(<span class="var">model_aov</span>)    <span class="cm"># pairwise post-hoc comparisons</span>
+
+<span class="cm">## Shapiro-Wilk — test normality before choosing parametric vs non-parametric</span>
+<span class="fn">shapiro.test</span>(<span class="var">df</span><span class="op">$</span>mpg)
+
+<span class="cm">## Non-parametric alternative when normality fails</span>
+<span class="fn">wilcox.test</span>(mpg <span class="op">~</span> am, data <span class="op">=</span> <span class="var">df</span>)        <span class="cm"># Mann-Whitney U</span>
+<span class="fn">kruskal.test</span>(mpg <span class="op">~</span> <span class="fn">factor</span>(cyl), data <span class="op">=</span> <span class="var">df</span>)  <span class="cm"># Kruskal-Wallis</span></pre>
+  </div>
+
+  <h3>Linear &amp; Logistic Regression</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">lm() and glm()</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="cm">## Simple linear regression</span>
+<span class="var">model</span> <span class="op">&lt;-</span> <span class="fn">lm</span>(mpg <span class="op">~</span> wt, data <span class="op">=</span> <span class="var">df</span>)
+<span class="fn">summary</span>(<span class="var">model</span>)        <span class="cm"># coefficients, R², p-values</span>
+
+<span class="cm">## Multiple regression with several predictors</span>
+<span class="var">model2</span> <span class="op">&lt;-</span> <span class="fn">lm</span>(mpg <span class="op">~</span> wt <span class="op">+</span> hp <span class="op">+</span> <span class="fn">factor</span>(cyl), data <span class="op">=</span> <span class="var">df</span>)
+<span class="fn">summary</span>(<span class="var">model2</span>)
+
+<span class="cm">## Diagnostics</span>
+<span class="fn">par</span>(mfrow <span class="op">=</span> <span class="fn">c</span>(<span class="num">2</span>,<span class="num">2</span>)); <span class="fn">plot</span>(<span class="var">model2</span>)   <span class="cm"># residuals vs fitted, Q-Q, etc.</span>
+<span class="fn">library</span>(<span class="pkg">car</span>)
+<span class="fn">vif</span>(<span class="var">model2</span>)       <span class="cm"># variance inflation factor — check multicollinearity</span>
+
+<span class="cm">## Tidy model output with broom — perfect for reports and ggplot</span>
+<span class="fn">library</span>(<span class="pkg">broom</span>)
+<span class="fn">tidy</span>(<span class="var">model2</span>)      <span class="cm"># term, estimate, std.error, statistic, p.value</span>
+<span class="fn">glance</span>(<span class="var">model2</span>)    <span class="cm"># r.squared, AIC, BIC, etc. — one row</span>
+
+<span class="cm">## Logistic regression — binary outcome</span>
+<span class="var">df2</span> <span class="op">&lt;-</span> <span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">mutate</span>(am_bin <span class="op">=</span> <span class="fn">ifelse</span>(am <span class="op">==</span> <span class="str">"manual"</span>, <span class="num">1</span>, <span class="num">0</span>))
+<span class="var">log_model</span> <span class="op">&lt;-</span> <span class="fn">glm</span>(am_bin <span class="op">~</span> mpg <span class="op">+</span> wt, data <span class="op">=</span> <span class="var">df2</span>, family <span class="op">=</span> <span class="fn">binomial</span>())
+<span class="fn">summary</span>(<span class="var">log_model</span>)
+<span class="fn">exp</span>(<span class="fn">coef</span>(<span class="var">log_model</span>))   <span class="cm"># odds ratios</span></pre>
+  </div>
+
+  <h3>A First Look at tidymodels</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Unified Modelling Workflow</div>
+      <div class="code-lang">R</div>
+    </div>
+    <pre><span class="fn">library</span>(<span class="pkg">tidymodels</span>)
+
+<span class="cm"># Train/test split</span>
+<span class="fn">set.seed</span>(<span class="num">123</span>)
+<span class="var">split</span> <span class="op">&lt;-</span> <span class="fn">initial_split</span>(<span class="var">df</span>, prop <span class="op">=</span> <span class="num">0.8</span>)
+<span class="var">train</span> <span class="op">&lt;-</span> <span class="fn">training</span>(<span class="var">split</span>)
+<span class="var">test</span>  <span class="op">&lt;-</span> <span class="fn">testing</span>(<span class="var">split</span>)
+
+<span class="cm"># Specify, fit, and predict — same interface for any model engine</span>
+<span class="var">lm_spec</span> <span class="op">&lt;-</span> <span class="fn">linear_reg</span>() <span class="op">|&gt;</span> <span class="fn">set_engine</span>(<span class="str">"lm"</span>)
+<span class="var">lm_fit</span>  <span class="op">&lt;-</span> <span class="var">lm_spec</span> <span class="op">|&gt;</span> <span class="fn">fit</span>(mpg <span class="op">~</span> wt <span class="op">+</span> hp, data <span class="op">=</span> <span class="var">train</span>)
+<span class="var">preds</span>   <span class="op">&lt;-</span> <span class="fn">predict</span>(<span class="var">lm_fit</span>, <span class="var">test</span>) <span class="op">|&gt;</span> <span class="fn">bind_cols</span>(<span class="var">test</span>)
+
+<span class="cm"># Evaluate</span>
+<span class="fn">metrics</span>(<span class="var">preds</span>, truth <span class="op">=</span> mpg, estimate <span class="op">=</span> .pred)</pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ Choosing a Test</div>
+    Comparing 2 group means: <code>t.test()</code>. Comparing 3+ group means: <code>aov()</code>. Two categorical variables: <code>chisq.test()</code>. Predicting a continuous outcome: <code>lm()</code>. Predicting a binary outcome: <code>glm(family=binomial)</code>. Always check assumptions (normality, equal variance) before trusting a parametric result.
+  </div>
+</section>
+
+<!-- SECTION 16 -->
+<section id="s16">
+  <div class="section-label">Section 16</div>
   <h2>Data Visualisation with ggplot2</h2>
   <p>ggplot2 uses the <em>Grammar of Graphics</em> — every plot is built from layers: data, aesthetics (<code>aes</code>), geometries (<code>geom_*</code>), and themes.</p>
 
@@ -1202,17 +1645,30 @@ R --version</pre>
   <span class="fn">labs</span>(title <span class="op">=</span> <span class="str">"Weight vs MPG — Faceted by Cylinders"</span>) <span class="op">+</span>
   <span class="fn">theme_bw</span>()
 
-<span class="cm">## 7. SAVING PLOTS</span>
+<span class="cm">## 7. HEATMAP — correlation or matrix-style data</span>
+<span class="var">cor_long</span> <span class="op">&lt;-</span> <span class="fn">as.data.frame</span>(<span class="fn">as.table</span>(<span class="fn">cor</span>(mtcars))) <span class="op">|&gt;</span>
+  <span class="fn">rename</span>(var1 <span class="op">=</span> Var1, var2 <span class="op">=</span> Var2, corr <span class="op">=</span> Freq)
+<span class="fn">ggplot</span>(<span class="var">cor_long</span>, <span class="fn">aes</span>(var1, var2, fill <span class="op">=</span> corr)) <span class="op">+</span>
+  <span class="fn">geom_tile</span>() <span class="op">+</span>
+  <span class="fn">scale_fill_gradient2</span>(low <span class="op">=</span> <span class="str">"#f78166"</span>, mid <span class="op">=</span> <span class="str">"white"</span>, high <span class="op">=</span> <span class="str">"#79c0ff"</span>) <span class="op">+</span>
+  <span class="fn">theme_minimal</span>() <span class="op">+</span> <span class="fn">theme</span>(axis.text.x <span class="op">=</span> <span class="fn">element_text</span>(angle <span class="op">=</span> <span class="num">45</span>, hjust <span class="op">=</span> <span class="num">1</span>))
+
+<span class="cm">## 8. SAVING PLOTS</span>
 <span class="fn">ggsave</span>(<span class="str">"plots/mpg_vs_wt.png"</span>, width <span class="op">=</span> <span class="num">8</span>, height <span class="op">=</span> <span class="num">6</span>, dpi <span class="op">=</span> <span class="num">300</span>)
 <span class="fn">ggsave</span>(<span class="str">"plots/mpg_vs_wt.pdf"</span>, width <span class="op">=</span> <span class="num">8</span>, height <span class="op">=</span> <span class="num">6</span>)</pre>
   </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ Geom Cheat Sheet</div>
+    <code>geom_point()</code> scatter · <code>geom_line()</code> trend over an ordered axis · <code>geom_col()</code>/<code>geom_bar()</code> categorical comparison · <code>geom_histogram()</code> single-variable distribution · <code>geom_boxplot()</code>/<code>geom_violin()</code> distribution by group · <code>geom_smooth()</code> fitted trend line · <code>geom_tile()</code> heatmaps · <code>facet_wrap()</code>/<code>facet_grid()</code> small multiples by category.
+  </div>
 </section>
 
-<!-- SECTION 12 -->
-<section id="s12">
-  <div class="section-label">Section 12</div>
-  <h2>Putting It All Together — Full Pipeline</h2>
-  <p>This is a complete, realistic end-to-end analytics script — from loading raw data to producing a summary report. Copy, adapt, and run it on your own datasets.</p>
+<!-- SECTION 17 -->
+<section id="s17">
+  <div class="section-label">Section 17</div>
+  <h2>Full R Pipeline Example</h2>
+  <p>This is a complete, realistic end-to-end analytics script — from loading raw data to producing a summary report and a fitted model. Copy, adapt, and run it on your own datasets.</p>
 
   <div class="code-block">
     <div class="code-header">
@@ -1231,6 +1687,7 @@ R --version</pre>
 <span class="fn">library</span>(<span class="pkg">janitor</span>)
 <span class="fn">library</span>(<span class="pkg">skimr</span>)
 <span class="fn">library</span>(<span class="pkg">corrplot</span>)
+<span class="fn">library</span>(<span class="pkg">broom</span>)
 
 <span class="cm">## 1. LOAD DATA — try multiple formats</span>
 <span class="cm"># CSV</span>
@@ -1268,8 +1725,13 @@ R --version</pre>
 
 <span class="fn">print</span>(<span class="var">species_summary</span>)
 
-<span class="cm">## 6. VISUALISE</span>
-<span class="cm"># a) Scatter — petal dimensions coloured by species</span>
+<span class="cm">## 6. MODEL — does petal length predict petal width?</span>
+<span class="var">model</span> <span class="op">&lt;-</span> <span class="fn">lm</span>(petal_width <span class="op">~</span> petal_length <span class="op">+</span> species, data <span class="op">=</span> <span class="var">df</span>)
+<span class="fn">tidy</span>(<span class="var">model</span>)
+<span class="fn">glance</span>(<span class="var">model</span>)
+
+<span class="cm">## 7. VISUALISE</span>
+<span class="cm"># a) Scatter — petal dimensions coloured by species, with fitted lines</span>
 <span class="fn">ggplot</span>(<span class="var">df</span>, <span class="fn">aes</span>(x <span class="op">=</span> petal_length, y <span class="op">=</span> petal_width, color <span class="op">=</span> species)) <span class="op">+</span>
   <span class="fn">geom_point</span>(alpha <span class="op">=</span> <span class="num">0.7</span>, size <span class="op">=</span> <span class="num">2.5</span>) <span class="op">+</span>
   <span class="fn">geom_smooth</span>(method <span class="op">=</span> <span class="str">"lm"</span>, se <span class="op">=</span> <span class="kw">FALSE</span>) <span class="op">+</span>
@@ -1290,7 +1752,7 @@ R --version</pre>
 <span class="var">num_vars</span> <span class="op">&lt;-</span> <span class="var">df</span> <span class="op">|&gt;</span> <span class="fn">select</span>(<span class="fn">where</span>(is.numeric))
 <span class="fn">corrplot</span>(<span class="fn">cor</span>(<span class="var">num_vars</span>), method <span class="op">=</span> <span class="str">"ellipse"</span>, type <span class="op">=</span> <span class="str">"upper"</span>)
 
-<span class="cm">## 7. EXPORT RESULTS</span>
+<span class="cm">## 8. EXPORT RESULTS</span>
 <span class="fn">write_csv</span>(<span class="var">species_summary</span>, <span class="str">"output/species_summary.csv"</span>)
 <span class="fn">saveRDS</span>(<span class="var">df</span>, <span class="str">"output/iris_processed.rds"</span>)
 
@@ -1298,16 +1760,305 @@ R --version</pre>
   </div>
 
   <div class="callout tip">
-    <div class="callout-title">🚀 Next Steps</div>
-    From here, explore: <strong>Linear &amp; Logistic Regression</strong> with <code>lm()</code> and <code>glm()</code>, <strong>Machine Learning</strong> with the <code>tidymodels</code> ecosystem, <strong>Reporting</strong> with R Markdown or Quarto, <strong>Shiny</strong> for interactive dashboards, and <strong>Bayesian Inference</strong> with <code>rstanarm</code> or <code>brms</code>.
+    <div class="callout-title">🚀 Next Steps in R</div>
+    From here, explore the <strong>tidymodels</strong> ecosystem for resampling and tuning, <strong>R Markdown / Quarto</strong> for reproducible reports, <strong>Shiny</strong> for interactive dashboards, and <strong>rstanarm</strong>/<strong>brms</strong> for Bayesian inference.
+  </div>
+</section>
+
+<!-- PART II DIVIDER -->
+<div class="part-divider">
+  <div class="part-label">Part II</div>
+  <h2>Data Analysis in Excel</h2>
+  <p>No installation, no syntax errors, instant feedback. Every analyst — no matter how fluent in code — should be just as fluent in a spreadsheet.</p>
+</div>
+
+<!-- SECTION 18 -->
+<section id="s18">
+  <div class="section-label">Section 18</div>
+  <h2>Excel Fundamentals for Analysts</h2>
+  <p>Before formulas and pivot tables, get the foundational mechanics right. These habits separate someone who "uses Excel" from someone who analyses data in it.</p>
+
+  <h3>Cell References — the Single Most Important Concept</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Reference</th><th>Behaviour When Copied</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Relative — <code>A1</code></td><td>Both row and column shift</td><td>Copy down: <code>A1</code> → <code>A2</code> → <code>A3</code></td></tr>
+        <tr><td>Absolute — <code>$A$1</code></td><td>Nothing shifts; always points to the same cell</td><td>A fixed tax rate or constant</td></tr>
+        <tr><td>Mixed (column locked) — <code>$A1</code></td><td>Column fixed, row shifts</td><td>Copying across a row, keeping the source column</td></tr>
+        <tr><td>Mixed (row locked) — <code>A$1</code></td><td>Row fixed, column shifts</td><td>Copying down, keeping the source row</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Press <code>F4</code> on Windows (<code>Cmd+T</code> on Mac) while a reference is selected to cycle through relative → absolute → mixed forms instantly, instead of typing dollar signs by hand.</p>
+
+  <h3>Excel Tables — Not Just Coloured Ranges</h3>
+  <p>Select your data and press <code>Ctrl+T</code> to convert a plain range into a real <strong>Excel Table</strong>. This unlocks: automatic expansion when new rows are added, structured references in formulas (<code>=Table1[Score]</code> instead of <code>$B$2:$B$500</code>), automatic header filters, and banded rows for readability. Every formula and PivotTable downstream should be built on top of a Table, not a loose range, because the table grows automatically and nothing silently breaks.</p>
+
+  <h3>Sorting, Filtering &amp; Freezing</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🔃</div>
+      <h4>Sort</h4>
+      <p>Data &gt; Sort. Sort by multiple keys (e.g. Region, then Sales descending) using "Add Level".</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧮</div>
+      <h4>Filter</h4>
+      <p><code>Ctrl+Shift+L</code> toggles AutoFilter dropdowns on every header.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧊</div>
+      <h4>Freeze Panes</h4>
+      <p>View &gt; Freeze Panes keeps header rows visible while scrolling long datasets.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h4>Go To Special</h4>
+      <p><code>Ctrl+G</code> &gt; Special selects blanks, formulas, or constants in one click — great for cleanup.</p>
+    </div>
+  </div>
+
+  <h3>Named Ranges</h3>
+  <p>Select a range, type a name into the Name Box (top-left, where the cell reference normally shows), and press Enter. Formulas can then reference <code>=TaxRate</code> instead of <code>$Z$1</code>, which is self-documenting and survives row/column insertions that would otherwise break a plain cell reference.</p>
+</section>
+
+<!-- SECTION 19 -->
+<section id="s19">
+  <div class="section-label">Section 19</div>
+  <h2>Core Formulas &amp; Functions</h2>
+  <p>A working analyst needs a vocabulary of perhaps 25 functions used constantly, and the rest looked up as needed. These are the ones to know cold.</p>
+
+  <h3>Aggregation Functions</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Summing, Counting, Averaging</div>
+      <div class="code-lang">EXCEL</div>
+    </div>
+    <pre><span class="fn">=SUM</span>(B2:B100)                          <span class="cm">// total of a range</span>
+<span class="fn">=AVERAGE</span>(B2:B100)                      <span class="cm">// arithmetic mean</span>
+<span class="fn">=MEDIAN</span>(B2:B100)                       <span class="cm">// middle value</span>
+<span class="fn">=COUNT</span>(B2:B100)                        <span class="cm">// count of numeric cells</span>
+<span class="fn">=COUNTA</span>(B2:B100)                       <span class="cm">// count of non-empty cells</span>
+<span class="fn">=COUNTBLANK</span>(B2:B100)                   <span class="cm">// count of empty cells</span>
+<span class="fn">=MAX</span>(B2:B100)  <span class="fn">=MIN</span>(B2:B100)            <span class="cm">// extremes</span>
+<span class="fn">=STDEV.S</span>(B2:B100)                      <span class="cm">// sample standard deviation</span>
+
+<span class="cm">// Conditional aggregation — the workhorse of Excel analytics</span>
+<span class="fn">=SUMIF</span>(A2:A100, <span class="str">"Nairobi"</span>, B2:B100)        <span class="cm">// sum B where A = Nairobi</span>
+<span class="fn">=COUNTIF</span>(A2:A100, <span class="str">"&gt;50"</span>)                  <span class="cm">// count cells greater than 50</span>
+<span class="fn">=AVERAGEIF</span>(A2:A100, <span class="str">"Manual"</span>, B2:B100)    <span class="cm">// average B where A = "Manual"</span>
+
+<span class="cm">// Multi-condition versions — note the repeated range/criteria pairs</span>
+<span class="fn">=SUMIFS</span>(C2:C100, A2:A100, <span class="str">"Nairobi"</span>, B2:B100, <span class="str">"&gt;100"</span>)
+<span class="fn">=COUNTIFS</span>(A2:A100, <span class="str">"Nairobi"</span>, B2:B100, <span class="str">"&gt;100"</span>)
+<span class="fn">=AVERAGEIFS</span>(C2:C100, A2:A100, <span class="str">"Nairobi"</span>, B2:B100, <span class="str">"&gt;100"</span>)</pre>
+  </div>
+
+  <h3>Logical Functions</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">IF, IFS, AND/OR, IFERROR</div>
+      <div class="code-lang">EXCEL</div>
+    </div>
+    <pre><span class="fn">=IF</span>(B2&gt;=50, <span class="str">"Pass"</span>, <span class="str">"Fail"</span>)                       <span class="cm">// simple branch</span>
+
+<span class="cm">// Nested IF — works, but gets unreadable past 2-3 levels</span>
+<span class="fn">=IF</span>(B2&gt;=80,<span class="str">"A"</span>,<span class="fn">IF</span>(B2&gt;=70,<span class="str">"B"</span>,<span class="fn">IF</span>(B2&gt;=50,<span class="str">"C"</span>,<span class="str">"F"</span>)))
+
+<span class="cm">// IFS — cleaner equivalent, evaluates conditions in order</span>
+<span class="fn">=IFS</span>(B2&gt;=80,<span class="str">"A"</span>, B2&gt;=70,<span class="str">"B"</span>, B2&gt;=50,<span class="str">"C"</span>, <span class="kw">TRUE</span>,<span class="str">"F"</span>)
+
+<span class="cm">// Combine conditions</span>
+<span class="fn">=IF</span>(<span class="fn">AND</span>(B2&gt;=50, C2=<span class="str">"Active"</span>), <span class="str">"Eligible"</span>, <span class="str">"Not Eligible"</span>)
+<span class="fn">=IF</span>(<span class="fn">OR</span>(B2&lt;40, D2=<span class="str">"Flagged"</span>), <span class="str">"Review"</span>, <span class="str">"OK"</span>)
+
+<span class="cm">// Trap errors gracefully instead of showing #DIV/0! or #N/A</span>
+<span class="fn">=IFERROR</span>(B2/C2, <span class="str">"n/a"</span>)</pre>
+  </div>
+
+  <h3>Text Functions</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Cleaning &amp; Combining Text</div>
+      <div class="code-lang">EXCEL</div>
+    </div>
+    <pre><span class="fn">=TRIM</span>(A2)                       <span class="cm">// remove extra/leading/trailing spaces</span>
+<span class="fn">=UPPER</span>(A2)  <span class="fn">=LOWER</span>(A2)  <span class="fn">=PROPER</span>(A2)  <span class="cm">// case conversion</span>
+<span class="fn">=LEFT</span>(A2, 3)  <span class="fn">=RIGHT</span>(A2, 4)  <span class="fn">=MID</span>(A2, 2, 5)  <span class="cm">// substrings</span>
+<span class="fn">=LEN</span>(A2)                        <span class="cm">// character count</span>
+<span class="fn">=CONCAT</span>(A2, <span class="str">" "</span>, B2)            <span class="cm">// join text (or use the & operator)</span>
+=A2&amp;<span class="str">" - "</span>&amp;B2                    <span class="cm">// same idea with the & operator</span>
+<span class="fn">=TEXTJOIN</span>(<span class="str">", "</span>, <span class="kw">TRUE</span>, A2:A10)     <span class="cm">// join a whole range, ignoring blanks</span>
+<span class="fn">=SUBSTITUTE</span>(A2, <span class="str">"-"</span>, <span class="str">"/"</span>)         <span class="cm">// replace every "-" with "/"</span>
+<span class="fn">=TEXT</span>(A2, <span class="str">"0.0%"</span>)                <span class="cm">// format a number as text, e.g. "12.5%"</span>
+<span class="fn">=VALUE</span>(A2)                        <span class="cm">// convert text that looks numeric into a real number</span></pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ Best Practice</div>
+    Always wrap formulas with possible division-by-zero or lookup misses in <code>IFERROR()</code> before sharing a workbook — a clean dashboard with no stray <code>#N/A</code> values is the difference between looking professional and looking unfinished.
+  </div>
+</section>
+
+<!-- SECTION 20 -->
+<section id="s20">
+  <div class="section-label">Section 20</div>
+  <h2>Lookup &amp; Reference Functions</h2>
+  <p>This is the single highest-leverage skill in Excel. If you can do a clean lookup across sheets, you can build almost any business report.</p>
+
+  <h3>VLOOKUP — the Classic</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">VLOOKUP</div>
+      <div class="code-lang">EXCEL</div>
+    </div>
+    <pre><span class="cm">// =VLOOKUP(lookup_value, table_array, col_index, [exact_match])</span>
+<span class="fn">=VLOOKUP</span>(A2, Students!$A$2:$D$500, 3, <span class="kw">FALSE</span>)
+<span class="cm">// Looks up A2 in the first column of Students!A2:D500,</span>
+<span class="cm">// returns the value in the 3rd column of that range.</span>
+<span class="cm">// FALSE = exact match (almost always what you want).</span></pre>
+  </div>
+  <div class="callout warn">
+    <div class="callout-title">⚠️ VLOOKUP's Three Weaknesses</div>
+    It can only look left-to-right (the lookup column must be the first column of the range). Inserting a new column shifts the col_index number and silently breaks the formula. And it cannot return multiple matches. <strong>INDEX/MATCH</strong> and <strong>XLOOKUP</strong> below solve all three problems.
+  </div>
+
+  <h3>INDEX/MATCH — the Flexible Combo</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">INDEX + MATCH</div>
+      <div class="code-lang">EXCEL</div>
+    </div>
+    <pre><span class="cm">// =INDEX(return_range, MATCH(lookup_value, lookup_range, 0))</span>
+<span class="fn">=INDEX</span>(Students!$C$2:$C$500, <span class="fn">MATCH</span>(A2, Students!$A$2:$A$500, 0))
+
+<span class="cm">// Works right-to-left, unaffected by inserted columns, and</span>
+<span class="cm">// can do a 2-dimensional lookup by row AND column:</span>
+<span class="fn">=INDEX</span>(DataRange, <span class="fn">MATCH</span>(RowValue, RowHeaders, 0), <span class="fn">MATCH</span>(ColValue, ColHeaders, 0))</pre>
+  </div>
+
+  <h3>XLOOKUP — the Modern Replacement</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">XLOOKUP (Excel 365 / Excel 2021+)</div>
+      <div class="code-lang">EXCEL</div>
+    </div>
+    <pre><span class="cm">// =XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])</span>
+<span class="fn">=XLOOKUP</span>(A2, Students!A:A, Students!C:C, <span class="str">"Not found"</span>)
+
+<span class="cm">// Built-in "not found" message — no IFERROR wrapper needed.</span>
+<span class="cm">// Searches in any direction, returns multiple columns at once:</span>
+<span class="fn">=XLOOKUP</span>(A2, Students!A:A, Students!C:D)   <span class="cm">// spills two columns</span>
+
+<span class="cm">// Approximate match for ranges/brackets, e.g. tax bands</span>
+<span class="fn">=XLOOKUP</span>(Income, BandLower, TaxRate, , -1)  <span class="cm">// -1 = next smaller item</span></pre>
+  </div>
+
+  <h3>Other Essential Reference Functions</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Function</th><th>Purpose</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>INDEX</code></td><td>Return a value at a row/column position</td><td><code>=INDEX(A2:A10,5)</code></td></tr>
+        <tr><td><code>MATCH</code></td><td>Return the position of a value in a range</td><td><code>=MATCH("Nairobi",A2:A10,0)</code></td></tr>
+        <tr><td><code>OFFSET</code></td><td>Return a range shifted from a starting cell (volatile — use sparingly)</td><td><code>=OFFSET(A1,2,1)</code></td></tr>
+        <tr><td><code>INDIRECT</code></td><td>Build a cell reference from text (volatile)</td><td><code>=INDIRECT("Sheet"&amp;A1&amp;"!B2")</code></td></tr>
+        <tr><td><code>HLOOKUP</code></td><td>Like VLOOKUP, but searches across a row</td><td><code>=HLOOKUP(A2,A1:F2,2,FALSE)</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 21 -->
+<section id="s21">
+  <div class="section-label">Section 21</div>
+  <h2>PivotTables &amp; PivotCharts</h2>
+  <p>A PivotTable is Excel's equivalent of <code>dplyr</code>'s <code>group_by() |&gt; summarise()</code> or pandas's <code>groupby()</code> — done entirely by dragging fields, with no formula written at all.</p>
+
+  <h3>Building a PivotTable</h3>
+  <div class="step-row"><span class="step">1</span><div>Click anywhere inside your Excel Table, then <strong>Insert &gt; PivotTable</strong>. Excel auto-detects the data range — always verify it captured the full table.</div></div>
+  <div class="step-row"><span class="step">2</span><div>Drag a categorical field (e.g. <em>Region</em>) into the <strong>Rows</strong> area.</div></div>
+  <div class="step-row"><span class="step">3</span><div>Drag a numeric field (e.g. <em>Sales</em>) into the <strong>Values</strong> area — it defaults to Sum, but click the field to switch to Average, Count, Max, etc.</div></div>
+  <div class="step-row"><span class="step">4</span><div>Drag a second categorical field (e.g. <em>Product</em>) into <strong>Columns</strong> to cross-tabulate two dimensions at once.</div></div>
+  <div class="step-row"><span class="step">5</span><div>Drag a field into <strong>Filters</strong> to slice the entire pivot by, e.g., Year, without changing the row/column layout.</div></div>
+
+  <h3>Power Features Most Analysts Miss</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h4>Value Field Settings</h4>
+      <p>Show values as "% of Column Total" or "% of Grand Total" instead of raw sums — instant share-of-total analysis.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎚️</div>
+      <h4>Slicers</h4>
+      <p>Insert &gt; Slicer creates clickable filter buttons that update the pivot instantly — far friendlier than the dropdown filter for dashboards.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📅</div>
+      <h4>Grouping Dates</h4>
+      <p>Right-click a date field in the Rows area and choose Group — collapse daily data into Months/Quarters/Years automatically.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔁</div>
+      <h4>Refresh</h4>
+      <p>Right-click &gt; Refresh (or <code>Ctrl+Alt+F5</code> to refresh all) pulls in new rows added to the source table without rebuilding the pivot.</p>
+    </div>
+  </div>
+
+  <h3>Calculated Fields</h3>
+  <p>Inside a PivotTable, go to <strong>PivotTable Analyze &gt; Fields, Items &amp; Sets &gt; Calculated Field</strong> to define a new metric built from existing fields, for example <code>Profit Margin = Profit / Revenue</code>, which then behaves like any other aggregated field in the pivot.</p>
+
+  <h3>PivotCharts</h3>
+  <p>Select any PivotTable and choose <strong>PivotTable Analyze &gt; PivotChart</strong> to generate a chart that stays linked to the underlying pivot. Filtering or re-arranging the table updates the chart automatically, which makes PivotCharts the fastest way to build a live, interactive summary view without writing a single line of code.</p>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ Best Practice</div>
+    Build PivotTables from an Excel Table (Section 18), never a raw range. When new rows are appended to the Table, the pivot's source reference grows automatically and a single Refresh picks up everything.
+  </div>
+</section>
+
+<!-- SECTION 22 -->
+<section id="s22">
+  <div class="section-label">Section 22</div>
+  <h2>Power Query — Data Cleaning in Excel</h2>
+  <p>Power Query (<strong>Data &gt; Get &amp; Transform Data</strong>) is Excel's answer to <code>dplyr</code> or pandas: a repeatable, recorded sequence of cleaning steps applied to raw data before it ever reaches your worksheet. This matters enormously because manual cleaning (find-and-replace, manual deletes) is invisible and unrepeatable — Power Query's steps are visible, reorderable, and re-run automatically every time the source data refreshes.</p>
+
+  <h3>A Typical Power Query Workflow</h3>
+  <div class="step-row"><span class="step">1</span><div><strong>Get Data</strong> — connect to a CSV, another workbook, a folder of files, a website table, or a SQL database.</div></div>
+  <div class="step-row"><span class="step">2</span><div><strong>Remove Columns</strong> — right-click any unneeded column header and choose Remove.</div></div>
+  <div class="step-row"><span class="step">3</span><div><strong>Change Type</strong> — click the data-type icon on each column header to enforce Text/Number/Date, catching format errors early.</div></div>
+  <div class="step-row"><span class="step">4</span><div><strong>Remove Duplicates / Errors</strong> — right-click a column &gt; Remove Duplicates, or Remove Errors to drop rows that failed a type conversion.</div></div>
+  <div class="step-row"><span class="step">5</span><div><strong>Split Column</strong> — Transform &gt; Split Column by Delimiter (e.g. split "Nairobi, Kenya" into City and Country).</div></div>
+  <div class="step-row"><span class="step">6</span><div><strong>Unpivot</strong> — select wide columns &gt; Transform &gt; Unpivot Columns, turning a spreadsheet-style wide table into the tidy long format every chart and pivot prefers.</div></div>
+  <div class="step-row"><span class="step">7</span><div><strong>Close &amp; Load</strong> — sends the cleaned result to a worksheet or directly into the Data Model for PivotTables.</div></div>
+
+  <div class="callout info">
+    <div class="callout-title">📘 The Applied Steps Panel</div>
+    Every action you take is recorded as a named step in the right-hand pane (Source → Changed Type → Removed Duplicates → …). Click any step to see the data at that point, re-order steps by dragging, or click the gear icon to edit a step's parameters — this is what makes Power Query genuinely reproducible rather than a one-time manual cleanup.
+  </div>
+
+  <h3>The M Formula Bar</h3>
+  <p>Power Query records each step in a language called <strong>M</strong>, visible in the formula bar (<code>View &gt; Advanced Editor</code> for the full script). You rarely need to write M by hand, but reading it builds intuition for what each button actually does, similar to how reading recorded VBA macros teaches the underlying object model.</p>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ When to Reach for Power Query</div>
+    Use it whenever you receive the same report format repeatedly (e.g. a monthly export from an accounting system). Build the cleaning steps once, point Power Query at the new file each month, and click Refresh — the entire cleaning pipeline reruns in seconds.
   </div>
 </section>
 
 </div><!-- end .container -->
 
 <footer>
-  Built for the curious analyst &nbsp;|&nbsp; R Data Analytics Guide &nbsp;|&nbsp; <span>2026 Edition</span>
+  Built for the curious analyst &nbsp;|&nbsp; Data Analytics Guide &nbsp;|&nbsp; <span>2026 Edition</span>
 </footer>
 
 </body>
-</html> 
+</html>
