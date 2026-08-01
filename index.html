@@ -2054,11 +2054,911 @@ R --version</pre>
   </div>
 </section>
 
-</div><!-- end .container -->
+<!-- SECTION 23 -->
+<section id="s23">
+  <div class="section-label">Section 23</div>
+  <h2>Statistical Analysis in Excel</h2>
+  <p>Excel is not R, but between built-in functions and the <strong>Analysis ToolPak</strong> add-in it covers a surprising amount of applied statistics — enough for most business, survey, and quality-control work.</p>
 
-<footer>
-  Built for the curious analyst &nbsp;|&nbsp; Data Analytics Guide &nbsp;|&nbsp; <span>2026 Edition</span>
-</footer>
+  <h3>Descriptive Statistics Functions</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Central Tendency, Spread &amp; Shape</div>
+      <div class="code-lang">EXCEL</div>
+    </div>
+    <pre><span class="fn">=AVERAGE</span>(B2:B100)          <span class="cm">// mean</span>
+<span class="fn">=MEDIAN</span>(B2:B100)           <span class="cm">// median</span>
+<span class="fn">=MODE.SNGL</span>(B2:B100)        <span class="cm">// most frequent value</span>
+<span class="fn">=VAR.S</span>(B2:B100)            <span class="cm">// sample variance</span>
+<span class="fn">=STDEV.S</span>(B2:B100)          <span class="cm">// sample standard deviation</span>
+<span class="fn">=STDEV.P</span>(B2:B100)          <span class="cm">// population standard deviation</span>
+<span class="fn">=QUARTILE.INC</span>(B2:B100, 1)  <span class="cm">// Q1</span>
+<span class="fn">=QUARTILE.INC</span>(B2:B100, 3)  <span class="cm">// Q3</span>
+<span class="fn">=PERCENTILE.INC</span>(B2:B100, 0.9) <span class="cm">// 90th percentile</span>
+<span class="fn">=SKEW</span>(B2:B100)             <span class="cm">// skewness</span>
+<span class="fn">=KURT</span>(B2:B100)             <span class="cm">// kurtosis</span>
+<span class="fn">=CORREL</span>(B2:B100, C2:C100)  <span class="cm">// Pearson correlation between two ranges</span>
+<span class="fn">=RSQ</span>(B2:B100, C2:C100)     <span class="cm">// R² of a simple linear relationship</span></pre>
+  </div>
 
-</body>
-</html>
+  <h3>Enabling the Analysis ToolPak</h3>
+  <p><strong>File &gt; Options &gt; Add-ins</strong>, then in the Manage dropdown choose <em>Excel Add-ins</em> &gt; Go, and tick <strong>Analysis ToolPak</strong>. This adds a <strong>Data Analysis</strong> button to the Data ribbon tab, giving point-and-click access to a real, if dated, statistics package.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h4>Descriptive Statistics</h4>
+      <p>One click produces mean, SE, median, mode, SD, variance, kurtosis, skewness, range, min, max, sum, and count for a whole range.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧪</div>
+      <h4>t-Test Tools</h4>
+      <p>Paired, two-sample equal variance, and two-sample unequal variance t-tests, each producing a full output table with the p-value.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h4>ANOVA: Single Factor</h4>
+      <p>Compares means across 3+ groups laid out in adjacent columns, output includes the F-statistic and p-value.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📉</div>
+      <h4>Regression</h4>
+      <p>Full OLS output: coefficients, standard errors, t-stats, p-values, R², adjusted R², and an ANOVA table for the model.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔁</div>
+      <h4>Correlation / Covariance</h4>
+      <p>Generates a full correlation or covariance matrix across several columns at once — the Excel equivalent of R's <code>cor()</code>.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎲</div>
+      <h4>Random Number Generation</h4>
+      <p>Draws from Normal, Uniform, Binomial, Poisson, and other distributions — useful for building synthetic or simulated datasets.</p>
+    </div>
+  </div>
+
+  <h3>Hypothesis Testing with Formulas Directly</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">T.TEST, CHISQ.TEST, Z.TEST</div>
+      <div class="code-lang">EXCEL</div>
+    </div>
+    <pre><span class="cm">// Two-sample t-test — returns the p-value directly, no ToolPak needed</span>
+<span class="cm">// =T.TEST(array1, array2, tails, type)</span>
+<span class="cm">// tails: 1 = one-tailed, 2 = two-tailed</span>
+<span class="cm">// type:  1 = paired, 2 = two-sample equal variance, 3 = two-sample unequal variance</span>
+<span class="fn">=T.TEST</span>(A2:A31, B2:B31, 2, 3)
+
+<span class="cm">// Chi-square test — compares observed vs expected ranges, returns p-value</span>
+<span class="fn">=CHISQ.TEST</span>(ObservedRange, ExpectedRange)
+
+<span class="cm">// One-sample z-test against a hypothesised mean</span>
+<span class="fn">=Z.TEST</span>(B2:B100, 50)          <span class="cm">// tests H0: mean = 50</span>
+
+<span class="cm">// Confidence interval for a mean</span>
+<span class="fn">=CONFIDENCE.T</span>(0.05, STDEV.S(B2:B100), COUNT(B2:B100))
+<span class="cm">// gives the margin of error at 95% confidence; mean ± this value is the CI</span>
+
+<span class="cm">// Linear regression coefficients without the ToolPak</span>
+<span class="fn">=SLOPE</span>(Y_range, X_range)
+<span class="fn">=INTERCEPT</span>(Y_range, X_range)
+<span class="fn">=FORECAST.LINEAR</span>(new_x, Y_range, X_range)   <span class="cm">// predict Y for a new X</span>
+<span class="fn">=TREND</span>(Y_range, X_range, new_x_range)         <span class="cm">// array of predictions</span></pre>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠️ Know the Ceiling</div>
+    Excel's stats functions are genuinely useful for single t-tests, simple regression, and descriptive summaries. But for multiple regression with many predictors, mixed-effects models, survival analysis, or anything requiring diagnostic plots and formal assumption checking, move to R or Python — Excel's Regression tool caps out around 16 independent variables and its diagnostics are minimal.
+  </div>
+</section>
+
+<!-- SECTION 24 -->
+<section id="s24">
+  <div class="section-label">Section 24</div>
+  <h2>Validation, Formatting &amp; Dashboards</h2>
+  <p>A spreadsheet is only as trustworthy as the guardrails around it. This section covers the finishing skills that turn a working sheet into something you can hand to a manager or client with confidence.</p>
+
+  <h3>Data Validation</h3>
+  <p>Select a range, then <strong>Data &gt; Data Validation</strong> to restrict what can be typed into a cell:</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <h4>List</h4>
+      <p>Restrict entry to a dropdown of allowed values, e.g. Region must be one of a fixed set.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔢</div>
+      <h4>Whole Number / Decimal</h4>
+      <p>Enforce a min/max range, e.g. Age between 0 and 120.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📅</div>
+      <h4>Date</h4>
+      <p>Reject dates outside a valid window, e.g. no future birthdates.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧩</div>
+      <h4>Custom Formula</h4>
+      <p>Any logical formula, e.g. <code>=AND(LEN(A2)=10,ISNUMBER(VALUE(A2)))</code> for a 10-digit phone number.</p>
+    </div>
+  </div>
+
+  <h3>Conditional Formatting</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Highlighting Patterns Automatically</div>
+      <div class="code-lang">EXCEL</div>
+    </div>
+    <pre><span class="cm">// Home > Conditional Formatting > New Rule > Use a formula</span>
+
+<span class="cm">// Highlight rows where score is below 50</span>
+<span class="fn">=$B2</span>&lt;50
+
+<span class="cm">// Highlight duplicate values in a column</span>
+<span class="fn">=COUNTIF</span>($A$2:$A$100,A2)&gt;1
+
+<span class="cm">// Highlight the top-N values in a range (built-in rule, no formula needed):</span>
+<span class="cm">// Conditional Formatting > Top/Bottom Rules > Top 10 Items</span>
+
+<span class="cm">// Data Bars, Color Scales, and Icon Sets (all built-in) turn a numeric</span>
+<span class="cm">// column into an instant visual heatmap without any formula at all</span></pre>
+  </div>
+
+  <h3>Building a One-Page Dashboard</h3>
+  <div class="step-row"><span class="step">1</span><div>Build all raw data as an Excel Table on a hidden "Data" sheet — never mix raw data and dashboard visuals on the same sheet.</div></div>
+  <div class="step-row"><span class="step">2</span><div>Build 2-4 PivotTables from that Table on a separate calculation sheet, one per KPI you want to show.</div></div>
+  <div class="step-row"><span class="step">3</span><div>Insert PivotCharts from each pivot, then cut and paste the charts onto a dedicated "Dashboard" sheet.</div></div>
+  <div class="step-row"><span class="step">4</span><div>Add Slicers (Section 21) connected to all relevant pivots via <strong>PivotTable Analyze &gt; Filter Connections</strong>, so one slicer click updates every chart at once.</div></div>
+  <div class="step-row"><span class="step">5</span><div>Use <strong>View &gt; Gridlines</strong> (unchecked) and a light fill colour on the Dashboard sheet to make it look like a report rather than a worksheet.</div></div>
+  <div class="step-row"><span class="step">6</span><div>Freeze the top row for titles, and use Named Ranges or cell links for any KPI numbers displayed as large text (e.g. "Total Revenue: $128,400").</div></div>
+
+  <h3>Protecting &amp; Sharing Workbooks</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Goal</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>Prevent accidental edits to formulas</td><td>Select formula cells &gt; Format Cells &gt; Protection &gt; Lock, then Review &gt; Protect Sheet</td></tr>
+        <tr><td>Let users edit only input cells</td><td>Unlock the input cells first (Format Cells &gt; Protection &gt; uncheck Locked), then protect the sheet</td></tr>
+        <tr><td>Password-protect the whole file</td><td>File &gt; Info &gt; Protect Workbook &gt; Encrypt with Password</td></tr>
+        <tr><td>Share a read-only summary</td><td>File &gt; Export &gt; Create PDF/XPS, or File &gt; Save a Copy &gt; mark as Final</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ Best Practice</div>
+    Keep three sheet types separate and consistently coloured in the sheet tabs: <strong>Data</strong> (raw, untouched, often hidden), <strong>Calc</strong> (formulas, pivots, helper columns), and <strong>Dashboard</strong> (the only sheet a stakeholder should ever need to open). This separation is the single biggest habit that distinguishes professional workbooks from tangled ones.
+  </div>
+</section>
+
+<!-- PART III DIVIDER -->
+<div class="part-divider">
+  <div class="part-label">Part III</div>
+  <h2>Data Analytics in Python</h2>
+  <p>Python trades R's statistical depth for ecosystem breadth: the same language that cleans your data can also serve it as an API, automate a pipeline, or train a neural network.</p>
+</div>
+
+<!-- SECTION 25 -->
+<section id="s25">
+  <div class="section-label">Section 25</div>
+  <h2>Setting Up Python for Data Analysis</h2>
+
+  <h3>Installing Python and a Virtual Environment</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Terminal (Kali / Ubuntu / Debian)</div>
+      <div class="code-lang">BASH</div>
+    </div>
+    <pre><span class="cm"># Python 3 ships with most modern Linux distros — verify first</span>
+python3 --version
+pip3 --version
+
+<span class="cm"># Create an isolated virtual environment for each project</span>
+python3 -m venv ~/envs/analytics-env
+<span class="kw">source</span> ~/envs/analytics-env/bin/activate
+
+<span class="cm"># Your prompt now shows (analytics-env) — packages installed here</span>
+<span class="cm"># won't clash with system-wide packages or other projects</span>
+
+<span class="cm"># Deactivate when done</span>
+deactivate</pre>
+  </div>
+
+  <h3>Installing the Core Data Stack</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">pip install — Essential Packages</div>
+      <div class="code-lang">BASH</div>
+    </div>
+    <pre>pip install numpy pandas matplotlib seaborn scipy statsmodels scikit-learn <span class="op">\</span>
+            openpyxl xlrd jupyterlab notebook plotly
+
+<span class="cm"># numpy         — arrays and numerical computing</span>
+<span class="cm"># pandas        — data frames, the pandas equivalent of dplyr/tibble</span>
+<span class="cm"># matplotlib    — base plotting library</span>
+<span class="cm"># seaborn       — statistical plots built on matplotlib</span>
+<span class="cm"># scipy         — hypothesis tests, distributions, optimisation</span>
+<span class="cm"># statsmodels   — regression with R-style summary tables</span>
+<span class="cm"># scikit-learn  — machine learning models</span>
+<span class="cm"># openpyxl/xlrd — reading and writing Excel files</span>
+<span class="cm"># jupyterlab    — notebook interface for exploratory work</span></pre>
+  </div>
+
+  <h3>Jupyter Notebooks vs Scripts</h3>
+  <p>Launch an interactive notebook with <code>jupyter lab</code> from the terminal. Notebooks are ideal for exploratory analysis, since you can run cells out of order, inspect intermediate output, and keep plots inline. Once an analysis is finalised and needs to run repeatedly or be scheduled, refactor it into a plain <code>.py</code> script — notebooks are exploratory tools, not production code.</p>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ Pro Tip</div>
+    Always work inside a virtual environment (<code>venv</code> or <code>conda</code>) per project. Mixing package versions across projects at the system level is one of the most common sources of "it worked yesterday" bugs in Python.
+  </div>
+</section>
+
+<!-- SECTION 26 -->
+<section id="s26">
+  <div class="section-label">Section 26</div>
+  <h2>NumPy Fundamentals</h2>
+  <p>NumPy's array is the foundation everything else in the Python data stack (pandas, scikit-learn, TensorFlow) is built on top of. Understanding arrays first makes the rest click faster.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Arrays, Indexing &amp; Vectorised Math</div>
+      <div class="code-lang">PYTHON</div>
+    </div>
+    <pre><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># Creating arrays</span>
+<span class="var">arr</span> <span class="op">=</span> np.array([<span class="num">78</span>, <span class="num">85</span>, <span class="num">92</span>, <span class="num">60</span>, <span class="num">77</span>])
+<span class="var">zeros</span> <span class="op">=</span> np.zeros(<span class="num">5</span>)                <span class="cm"># [0. 0. 0. 0. 0.]</span>
+<span class="var">ones</span> <span class="op">=</span> np.ones((<span class="num">3</span>, <span class="num">3</span>))            <span class="cm"># 3x3 matrix of 1s</span>
+<span class="var">seq</span> <span class="op">=</span> np.arange(<span class="num">0</span>, <span class="num">20</span>, <span class="num">2</span>)          <span class="cm"># 0,2,4,...,18</span>
+<span class="var">lin</span> <span class="op">=</span> np.linspace(<span class="num">0</span>, <span class="num">1</span>, <span class="num">5</span>)          <span class="cm"># 5 evenly spaced points 0 to 1</span>
+
+<span class="cm"># Shape and type</span>
+<span class="var">arr</span>.shape                        <span class="cm"># (5,)</span>
+<span class="var">arr</span>.dtype                        <span class="cm"># dtype('int64')</span>
+<span class="var">arr</span>.reshape(<span class="num">5</span>, <span class="num">1</span>)                 <span class="cm"># column vector</span>
+
+<span class="cm"># Vectorised arithmetic — no loops needed</span>
+<span class="var">arr</span> <span class="op">*</span> <span class="num">2</span>                            <span class="cm"># every element doubled</span>
+<span class="var">arr</span> <span class="op">+</span> np.array([<span class="num">1</span>,<span class="num">1</span>,<span class="num">1</span>,<span class="num">1</span>,<span class="num">1</span>])   <span class="cm"># elementwise addition</span>
+np.sqrt(<span class="var">arr</span>)                     <span class="cm"># elementwise square root</span>
+
+<span class="cm"># Boolean masking — the NumPy equivalent of R's logical subsetting</span>
+<span class="var">arr</span>[<span class="var">arr</span> <span class="op">&gt;</span> <span class="num">80</span>]                     <span class="cm"># array([85, 92])</span>
+<span class="var">arr</span>[(<span class="var">arr</span> <span class="op">&gt;</span> <span class="num">70</span>) <span class="op">&amp;</span> (<span class="var">arr</span> <span class="op">&lt;</span> <span class="num">90</span>)]      <span class="cm"># AND condition</span>
+
+<span class="cm"># Aggregate functions</span>
+<span class="var">arr</span>.mean(); <span class="var">arr</span>.std(); <span class="var">arr</span>.sum()
+<span class="var">arr</span>.min(); <span class="var">arr</span>.max(); <span class="var">arr</span>.argmax()   <span class="cm"># argmax = index of the max</span>
+
+<span class="cm"># 2D arrays and matrix operations</span>
+<span class="var">mat</span> <span class="op">=</span> np.array([[<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>],[<span class="num">4</span>,<span class="num">5</span>,<span class="num">6</span>]])
+<span class="var">mat</span>.T                             <span class="cm"># transpose</span>
+<span class="var">mat</span>.sum(axis<span class="op">=</span><span class="num">0</span>)                  <span class="cm"># column sums</span>
+<span class="var">mat</span>.sum(axis<span class="op">=</span><span class="num">1</span>)                  <span class="cm"># row sums</span>
+np.dot(<span class="var">mat</span>, <span class="var">mat</span>.T)                <span class="cm"># matrix multiplication</span>
+
+<span class="cm"># Random number generation with a reproducible seed</span>
+<span class="var">rng</span> <span class="op">=</span> np.random.default_rng(seed<span class="op">=</span><span class="num">42</span>)
+<span class="var">rng</span>.normal(loc<span class="op">=</span><span class="num">50</span>, scale<span class="op">=</span><span class="num">10</span>, size<span class="op">=</span><span class="num">1000</span>)   <span class="cm"># normal distribution sample</span>
+<span class="var">rng</span>.integers(<span class="num">0</span>, <span class="num">100</span>, size<span class="op">=</span><span class="num">10</span>)              <span class="cm"># 10 random ints 0-99</span></pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ Why This Matters</div>
+    Every pandas Series is a NumPy array under the hood. Boolean masking, vectorised math, and <code>axis=0</code>/<code>axis=1</code> aggregation all carry over directly into pandas — learning NumPy first means pandas syntax feels familiar rather than foreign.
+  </div>
+</section>
+
+<!-- SECTION 27 -->
+<section id="s27">
+  <div class="section-label">Section 27</div>
+  <h2>Loading Data with pandas</h2>
+  <p>pandas is Python's data frame library — the direct equivalent of R's tibble/data.frame, with a near-identical mental model.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Reading Every Common Format</div>
+      <div class="code-lang">PYTHON</div>
+    </div>
+    <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="cm"># CSV</span>
+<span class="var">df</span> <span class="op">=</span> pd.read_csv(<span class="str">"data/students.csv"</span>)
+<span class="var">df</span> <span class="op">=</span> pd.read_csv(
+    <span class="str">"data/students.csv"</span>,
+    dtype<span class="op">=</span>{<span class="str">"student_id"</span>: <span class="fn">str</span>},   <span class="cm"># force a column's type</span>
+    na_values<span class="op">=</span>[<span class="str">"N/A"</span>, <span class="str">"null"</span>, <span class="str">""</span>],
+    parse_dates<span class="op">=</span>[<span class="str">"enrol_date"</span>],
+    usecols<span class="op">=</span>[<span class="str">"name"</span>, <span class="str">"score"</span>, <span class="str">"enrol_date"</span>]
+)
+
+<span class="cm"># Excel — requires openpyxl installed</span>
+<span class="var">df</span> <span class="op">=</span> pd.read_excel(<span class="str">"data/students.xlsx"</span>, sheet_name<span class="op">=</span><span class="str">"Sheet1"</span>)
+<span class="var">all_sheets</span> <span class="op">=</span> pd.read_excel(<span class="str">"data/students.xlsx"</span>, sheet_name<span class="op">=</span><span class="kw">None</span>)  <span class="cm"># dict of DataFrames</span>
+
+<span class="cm"># JSON</span>
+<span class="var">df</span> <span class="op">=</span> pd.read_json(<span class="str">"data/records.json"</span>)
+
+<span class="cm"># SQL database</span>
+<span class="kw">import</span> sqlite3
+<span class="var">con</span> <span class="op">=</span> sqlite3.connect(<span class="str">"data/school.sqlite"</span>)
+<span class="var">df</span> <span class="op">=</span> pd.read_sql(<span class="str">"SELECT * FROM students WHERE score &gt; 70"</span>, <span class="var">con</span>)
+
+<span class="cm"># Parquet — efficient columnar format for large datasets</span>
+<span class="var">df</span> <span class="op">=</span> pd.read_parquet(<span class="str">"data/large_dataset.parquet"</span>)
+
+<span class="cm"># From a Python dict or list of dicts directly</span>
+<span class="var">df</span> <span class="op">=</span> pd.DataFrame({
+    <span class="str">"name"</span>:  [<span class="str">"Alice"</span>, <span class="str">"Bob"</span>, <span class="str">"Carol"</span>],
+    <span class="str">"score"</span>: [<span class="num">85</span>, <span class="num">72</span>, <span class="num">91</span>]
+})
+
+<span class="cm"># Writing data back out</span>
+<span class="var">df</span>.to_csv(<span class="str">"output/result.csv"</span>, index<span class="op">=</span><span class="kw">False</span>)
+<span class="var">df</span>.to_excel(<span class="str">"output/result.xlsx"</span>, index<span class="op">=</span><span class="kw">False</span>, sheet_name<span class="op">=</span><span class="str">"Results"</span>)
+<span class="var">df</span>.to_json(<span class="str">"output/result.json"</span>, orient<span class="op">=</span><span class="str">"records"</span>, indent<span class="op">=</span><span class="num">2</span>)
+<span class="var">df</span>.to_parquet(<span class="str">"output/result.parquet"</span>)</pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ Best Practice</div>
+    Always inspect <code>df.dtypes</code> immediately after loading. A numeric-looking column that pandas parsed as <code>object</code> almost always means a stray non-numeric value (e.g. "N/A" typed into a number column) is hiding somewhere in it.
+  </div>
+</section>
+
+<!-- SECTION 28 -->
+<section id="s28">
+  <div class="section-label">Section 28</div>
+  <h2>Cleaning &amp; Wrangling with pandas</h2>
+  <p>pandas' API maps almost one-to-one onto dplyr's six verbs — filter, select, mutate, summarise, group_by, arrange — just spelled differently.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">The dplyr-to-pandas Translation</div>
+      <div class="code-lang">PYTHON</div>
+    </div>
+    <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="var">df</span> <span class="op">=</span> pd.read_csv(<span class="str">"data/students.csv"</span>)
+
+<span class="cm">## 1. FILTER rows</span>
+<span class="var">df</span>[<span class="var">df</span>[<span class="str">"score"</span>] <span class="op">&gt;</span> <span class="num">70</span>]
+<span class="var">df</span>[(<span class="var">df</span>[<span class="str">"score"</span>] <span class="op">&gt;</span> <span class="num">70</span>) <span class="op">&amp;</span> (<span class="var">df</span>[<span class="str">"grade"</span>] <span class="op">!=</span> <span class="str">"F"</span>)]      <span class="cm"># AND</span>
+<span class="var">df</span>[<span class="var">df</span>[<span class="str">"grade"</span>].isin([<span class="str">"A"</span>, <span class="str">"B"</span>])]                       <span class="cm"># %in%</span>
+<span class="var">df</span>.query(<span class="str">"score &gt; 70 and grade != 'F'"</span>)                <span class="cm"># SQL-style alternative</span>
+
+<span class="cm">## 2. SELECT columns</span>
+<span class="var">df</span>[[<span class="str">"name"</span>, <span class="str">"score"</span>, <span class="str">"grade"</span>]]
+<span class="var">df</span>.drop(columns<span class="op">=</span>[<span class="str">"unused_col"</span>])
+<span class="var">df</span>.select_dtypes(include<span class="op">=</span><span class="str">"number"</span>)             <span class="cm"># numeric columns only</span>
+
+<span class="cm">## 3. MUTATE — create/modify columns</span>
+<span class="var">df</span>[<span class="str">"pass"</span>] <span class="op">=</span> <span class="var">df</span>[<span class="str">"score"</span>] <span class="op">&gt;=</span> <span class="num">50</span>
+<span class="var">df</span> <span class="op">=</span> <span class="var">df</span>.assign(                                     <span class="cm"># chainable version</span>
+    z_score<span class="op">=</span><span class="kw">lambda</span> d: (d[<span class="str">"score"</span>] <span class="op">-</span> d[<span class="str">"score"</span>].mean()) <span class="op">/</span> d[<span class="str">"score"</span>].std()
+)
+
+<span class="cm">## 4. SUMMARISE — aggregate</span>
+<span class="var">df</span>[<span class="str">"score"</span>].mean(); <span class="var">df</span>[<span class="str">"score"</span>].median(); <span class="var">df</span>[<span class="str">"score"</span>].std()
+<span class="var">df</span>.agg({<span class="str">"score"</span>: [<span class="str">"mean"</span>, <span class="str">"std"</span>, <span class="str">"count"</span>]})
+
+<span class="cm">## 5. GROUP_BY + aggregate — the pandas groupby</span>
+<span class="var">df</span>.groupby(<span class="str">"grade"</span>).agg(
+    n<span class="op">=</span>(<span class="str">"name"</span>, <span class="str">"count"</span>),
+    mean_score<span class="op">=</span>(<span class="str">"score"</span>, <span class="str">"mean"</span>),
+    max_score<span class="op">=</span>(<span class="str">"score"</span>, <span class="str">"max"</span>)
+).reset_index()
+
+<span class="cm">## 6. ARRANGE — sort</span>
+<span class="var">df</span>.sort_values(<span class="str">"score"</span>, ascending<span class="op">=</span><span class="kw">False</span>)
+<span class="var">df</span>.sort_values([<span class="str">"grade"</span>, <span class="str">"score"</span>], ascending<span class="op">=</span>[<span class="kw">True</span>, <span class="kw">False</span>])
+
+<span class="cm">## --- MISSING VALUES ---</span>
+<span class="var">df</span>.isna().<span class="fn">sum</span>()                       <span class="cm"># NAs per column</span>
+<span class="var">df</span>.dropna()                            <span class="cm"># drop rows with any NA</span>
+<span class="var">df</span>.dropna(subset<span class="op">=</span>[<span class="str">"score"</span>])            <span class="cm"># drop only if score is NA</span>
+<span class="var">df</span>[<span class="str">"score"</span>].fillna(<span class="var">df</span>[<span class="str">"score"</span>].mean())   <span class="cm"># impute with mean</span>
+
+<span class="cm">## --- DUPLICATES ---</span>
+<span class="var">df</span>.duplicated().<span class="fn">sum</span>()
+<span class="var">df</span>.drop_duplicates()
+
+<span class="cm">## --- STRING CLEANING (.str accessor mirrors stringr) ---</span>
+<span class="var">df</span>[<span class="str">"name"</span>] <span class="op">=</span> <span class="var">df</span>[<span class="str">"name"</span>].<span class="fn">str</span>.strip().<span class="fn">str</span>.title()
+<span class="var">df</span>[<span class="str">"email_valid"</span>] <span class="op">=</span> <span class="var">df</span>[<span class="str">"email"</span>].<span class="fn">str</span>.contains(<span class="str">r"^[\w.+-]+@[\w-]+\.\w+$"</span>, regex<span class="op">=</span><span class="kw">True</span>)
+
+<span class="cm">## --- RESHAPING ---</span>
+<span class="var">df_long</span> <span class="op">=</span> <span class="var">df</span>.melt(id_vars<span class="op">=</span><span class="str">"name"</span>, value_vars<span class="op">=</span>[<span class="str">"score"</span>, <span class="str">"attendance"</span>],
+                  var_name<span class="op">=</span><span class="str">"metric"</span>, value_name<span class="op">=</span><span class="str">"value"</span>)     <span class="cm"># wide → long</span>
+<span class="var">df_wide</span> <span class="op">=</span> <span class="var">df_long</span>.pivot(index<span class="op">=</span><span class="str">"name"</span>, columns<span class="op">=</span><span class="str">"metric"</span>, values<span class="op">=</span><span class="str">"value"</span>)  <span class="cm"># long → wide</span>
+
+<span class="cm">## --- JOINS (merge) ---</span>
+pd.merge(<span class="var">df_a</span>, <span class="var">df_b</span>, on<span class="op">=</span><span class="str">"id"</span>, how<span class="op">=</span><span class="str">"left"</span>)
+pd.merge(<span class="var">df_a</span>, <span class="var">df_b</span>, on<span class="op">=</span><span class="str">"id"</span>, how<span class="op">=</span><span class="str">"inner"</span>)
+pd.merge(<span class="var">df_a</span>, <span class="var">df_b</span>, on<span class="op">=</span><span class="str">"id"</span>, how<span class="op">=</span><span class="str">"outer"</span>)</pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ dplyr ↔ pandas Cheat Sheet</div>
+    <code>filter()</code> → boolean indexing / <code>.query()</code> · <code>select()</code> → <code>df[[cols]]</code> · <code>mutate()</code> → <code>.assign()</code> or column assignment · <code>summarise()</code> → <code>.agg()</code> · <code>group_by()</code> → <code>.groupby()</code> · <code>arrange()</code> → <code>.sort_values()</code> · <code>left_join()</code> → <code>pd.merge(how="left")</code>.
+  </div>
+</section>
+
+<!-- SECTION 29 -->
+<section id="s29">
+  <div class="section-label">Section 29</div>
+  <h2>Exploratory Data Analysis in Python</h2>
+  <p>The same EDA questions from Section 12 (shape, types, missingness, duplicates, distribution) apply here — pandas just has its own vocabulary of methods.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Essential EDA in pandas</div>
+      <div class="code-lang">PYTHON</div>
+    </div>
+    <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="var">df</span> <span class="op">=</span> pd.read_csv(<span class="str">"data/students.csv"</span>)
+
+<span class="cm">## --- SHAPE & TYPES ---</span>
+<span class="var">df</span>.shape                    <span class="cm"># (rows, cols)</span>
+<span class="var">df</span>.columns.tolist()
+<span class="var">df</span>.dtypes
+<span class="var">df</span>.info()                   <span class="cm"># types + non-null counts + memory</span>
+
+<span class="cm">## --- FIRST/LAST LOOK ---</span>
+<span class="var">df</span>.head(<span class="num">10</span>); <span class="var">df</span>.tail(<span class="num">5</span>); <span class="var">df</span>.sample(<span class="num">5</span>)
+
+<span class="cm">## --- SUMMARY STATS ---</span>
+<span class="var">df</span>.describe()                          <span class="cm"># numeric columns: count, mean, std, quartiles</span>
+<span class="var">df</span>.describe(include<span class="op">=</span><span class="str">"object"</span>)          <span class="cm"># categorical columns: count, unique, top, freq</span>
+<span class="var">df</span>.describe(include<span class="op">=</span><span class="str">"all"</span>)              <span class="cm"># everything at once</span>
+
+<span class="cm">## --- MISSING VALUES ---</span>
+<span class="var">df</span>.isna().<span class="fn">sum</span>()
+(<span class="var">df</span>.isna().<span class="fn">sum</span>() <span class="op">/</span> <span class="fn">len</span>(<span class="var">df</span>) <span class="op">*</span> <span class="num">100</span>).round(<span class="num">1</span>)   <span class="cm"># % missing per column</span>
+
+<span class="cm">## --- DUPLICATES & UNIQUES ---</span>
+<span class="var">df</span>.duplicated().<span class="fn">sum</span>()
+<span class="var">df</span>[<span class="str">"grade"</span>].nunique()
+<span class="var">df</span>[<span class="str">"grade"</span>].unique()
+<span class="var">df</span>[<span class="str">"grade"</span>].value_counts()
+<span class="var">df</span>[<span class="str">"grade"</span>].value_counts(normalize<span class="op">=</span><span class="kw">True</span>) <span class="op">*</span> <span class="num">100</span>   <span class="cm"># as percentages</span>
+
+<span class="cm">## --- CORRELATION ---</span>
+<span class="var">df</span>.corr(numeric_only<span class="op">=</span><span class="kw">True</span>)               <span class="cm"># full correlation matrix</span>
+
+<span class="cm">## --- OUTLIER SCAN (IQR method) ---</span>
+<span class="var">q1</span>, <span class="var">q3</span> <span class="op">=</span> <span class="var">df</span>[<span class="str">"score"</span>].quantile([<span class="num">0.25</span>, <span class="num">0.75</span>])
+<span class="var">iqr</span> <span class="op">=</span> <span class="var">q3</span> <span class="op">-</span> <span class="var">q1</span>
+<span class="var">outliers</span> <span class="op">=</span> <span class="var">df</span>[(<span class="var">df</span>[<span class="str">"score"</span>] <span class="op">&lt;</span> <span class="var">q1</span> <span class="op">-</span> <span class="num">1.5</span><span class="op">*</span><span class="var">iqr</span>) <span class="op">|</span> (<span class="var">df</span>[<span class="str">"score"</span>] <span class="op">&gt;</span> <span class="var">q3</span> <span class="op">+</span> <span class="num">1.5</span><span class="op">*</span><span class="var">iqr</span>)]
+
+<span class="cm">## --- CROSS-TABULATION ---</span>
+pd.crosstab(<span class="var">df</span>[<span class="str">"grade"</span>], <span class="var">df</span>[<span class="str">"pass"</span>])
+pd.crosstab(<span class="var">df</span>[<span class="str">"grade"</span>], <span class="var">df</span>[<span class="str">"pass"</span>], normalize<span class="op">=</span><span class="str">"index"</span>)   <span class="cm"># row percentages</span></pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ Habit to Build</div>
+    Run <code>df.info()</code> and <code>df.describe(include="all")</code> as the very first two lines after loading any new dataset. Together they answer 80% of "what am I working with" in under five seconds.
+  </div>
+</section>
+
+<!-- SECTION 30 -->
+<section id="s30">
+  <div class="section-label">Section 30</div>
+  <h2>Visualisation with Matplotlib &amp; Seaborn</h2>
+  <p>Matplotlib is the low-level plotting engine everything else in Python builds on. Seaborn sits on top of it with statistically aware defaults — the Python analogue to ggplot2's sensible out-of-the-box aesthetics.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">Matplotlib &amp; Seaborn Examples</div>
+      <div class="code-lang">PYTHON</div>
+    </div>
+    <pre><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> seaborn <span class="kw">as</span> sns
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+sns.set_theme(style<span class="op">=</span><span class="str">"whitegrid"</span>)   <span class="cm"># sets a clean default look for every plot</span>
+<span class="var">df</span> <span class="op">=</span> sns.load_dataset(<span class="str">"iris"</span>)
+
+<span class="cm">## 1. HISTOGRAM — distribution of one numeric variable</span>
+sns.histplot(<span class="var">df</span>[<span class="str">"sepal_length"</span>], bins<span class="op">=</span><span class="num">15</span>, kde<span class="op">=</span><span class="kw">True</span>, color<span class="op">=</span><span class="str">"#79c0ff"</span>)
+plt.title(<span class="str">"Distribution of Sepal Length"</span>)
+plt.xlabel(<span class="str">"Sepal Length (cm)"</span>); plt.ylabel(<span class="str">"Count"</span>)
+plt.show()
+
+<span class="cm">## 2. SCATTER PLOT — relationship, coloured by category, with a fit line</span>
+sns.lmplot(data<span class="op">=</span><span class="var">df</span>, x<span class="op">=</span><span class="str">"sepal_length"</span>, y<span class="op">=</span><span class="str">"petal_length"</span>,
+           hue<span class="op">=</span><span class="str">"species"</span>, height<span class="op">=</span><span class="num">6</span>)
+plt.title(<span class="str">"Sepal vs Petal Length by Species"</span>)
+plt.show()
+
+<span class="cm">## 3. BAR CHART — mean by group</span>
+sns.barplot(data<span class="op">=</span><span class="var">df</span>, x<span class="op">=</span><span class="str">"species"</span>, y<span class="op">=</span><span class="str">"petal_width"</span>, estimator<span class="op">=</span><span class="str">"mean"</span>, errorbar<span class="op">=</span><span class="str">"sd"</span>)
+plt.title(<span class="str">"Mean Petal Width by Species"</span>)
+plt.show()
+
+<span class="cm">## 4. BOX / VIOLIN PLOT — distribution + outliers by group</span>
+fig, axes <span class="op">=</span> plt.subplots(<span class="num">1</span>, <span class="num">2</span>, figsize<span class="op">=</span>(<span class="num">11</span>, <span class="num">5</span>))
+sns.boxplot(data<span class="op">=</span><span class="var">df</span>, x<span class="op">=</span><span class="str">"species"</span>, y<span class="op">=</span><span class="str">"sepal_width"</span>, ax<span class="op">=</span>axes[<span class="num">0</span>])
+sns.violinplot(data<span class="op">=</span><span class="var">df</span>, x<span class="op">=</span><span class="str">"species"</span>, y<span class="op">=</span><span class="str">"sepal_width"</span>, ax<span class="op">=</span>axes[<span class="num">1</span>])
+plt.tight_layout(); plt.show()
+
+<span class="cm">## 5. LINE CHART — trend over time</span>
+<span class="var">ts</span> <span class="op">=</span> pd.DataFrame({
+    <span class="str">"month"</span>: <span class="fn">range</span>(<span class="num">1</span>, <span class="num">13</span>),
+    <span class="str">"sales"</span>: [<span class="num">120</span>,<span class="num">145</span>,<span class="num">132</span>,<span class="num">178</span>,<span class="num">190</span>,<span class="num">210</span>,<span class="num">195</span>,<span class="num">230</span>,<span class="num">220</span>,<span class="num">260</span>,<span class="num">290</span>,<span class="num">310</span>]
+})
+plt.figure(figsize<span class="op">=</span>(<span class="num">8</span>,<span class="num">5</span>))
+sns.lineplot(data<span class="op">=</span><span class="var">ts</span>, x<span class="op">=</span><span class="str">"month"</span>, y<span class="op">=</span><span class="str">"sales"</span>, marker<span class="op">=</span><span class="str">"o"</span>, color<span class="op">=</span><span class="str">"#f78166"</span>)
+plt.xticks(<span class="fn">range</span>(<span class="num">1</span>,<span class="num">13</span>)); plt.title(<span class="str">"Monthly Sales Trend"</span>); plt.show()
+
+<span class="cm">## 6. HEATMAP — correlation matrix</span>
+plt.figure(figsize<span class="op">=</span>(<span class="num">7</span>,<span class="num">6</span>))
+sns.heatmap(<span class="var">df</span>.corr(numeric_only<span class="op">=</span><span class="kw">True</span>), annot<span class="op">=</span><span class="kw">True</span>, cmap<span class="op">=</span><span class="str">"coolwarm"</span>, fmt<span class="op">=</span><span class="str">".2f"</span>)
+plt.title(<span class="str">"Correlation Matrix"</span>); plt.show()
+
+<span class="cm">## 7. FACETS — small multiples</span>
+g <span class="op">=</span> sns.FacetGrid(<span class="var">df</span>, col<span class="op">=</span><span class="str">"species"</span>, height<span class="op">=</span><span class="num">4</span>)
+g.map(sns.scatterplot, <span class="str">"sepal_length"</span>, <span class="str">"petal_length"</span>)
+plt.show()
+
+<span class="cm">## 8. SAVING PLOTS</span>
+plt.savefig(<span class="str">"plots/sepal_petal.png"</span>, dpi<span class="op">=</span><span class="num">300</span>, bbox_inches<span class="op">=</span><span class="str">"tight"</span>)
+plt.savefig(<span class="str">"plots/sepal_petal.pdf"</span>, bbox_inches<span class="op">=</span><span class="str">"tight"</span>)</pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ Matplotlib vs Seaborn</div>
+    Use <strong>seaborn</strong> for anything statistical (distributions, regressions, categorical comparisons) — its defaults do the right thing with almost no configuration. Drop to raw <strong>matplotlib</strong> (<code>plt.subplots()</code>, <code>ax.plot()</code>) when you need fine control over layout, custom annotations, or plot types seaborn doesn't cover, like 3D plots.
+  </div>
+</section>
+
+<!-- SECTION 31 -->
+<section id="s31">
+  <div class="section-label">Section 31</div>
+  <h2>Statistics with SciPy &amp; statsmodels</h2>
+  <p>SciPy's <code>stats</code> module covers hypothesis tests and distributions with an interface similar to R's base tests. <code>statsmodels</code> goes further, producing R-style regression summary tables that <code>scikit-learn</code> deliberately omits.</p>
+
+  <h3>Hypothesis Testing with SciPy</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">t-tests, Chi-Square, ANOVA, Normality</div>
+      <div class="code-lang">PYTHON</div>
+    </div>
+    <pre><span class="kw">from</span> scipy <span class="kw">import</span> stats
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="var">manual</span> <span class="op">=</span> np.array([<span class="num">21</span>,<span class="num">22</span>,<span class="num">24</span>,<span class="num">30</span>,<span class="num">32</span>,<span class="num">28</span>])
+<span class="var">auto</span>   <span class="op">=</span> np.array([<span class="num">17</span>,<span class="num">18</span>,<span class="num">19</span>,<span class="num">21</span>,<span class="num">20</span>,<span class="num">16</span>])
+
+<span class="cm"># One-sample t-test</span>
+stats.ttest_1samp(<span class="var">manual</span>, popmean<span class="op">=</span><span class="num">20</span>)
+
+<span class="cm"># Two-sample t-test (Welch's, unequal variance, is the safer default)</span>
+stats.ttest_ind(<span class="var">manual</span>, <span class="var">auto</span>, equal_var<span class="op">=</span><span class="kw">False</span>)
+
+<span class="cm"># Chi-square test of independence</span>
+<span class="var">table</span> <span class="op">=</span> np.array([[<span class="num">30</span>, <span class="num">10</span>], [<span class="num">15</span>, <span class="num">25</span>]])
+stats.chi2_contingency(<span class="var">table</span>)      <span class="cm"># returns chi2, p, dof, expected</span>
+
+<span class="cm"># One-way ANOVA — 3+ groups</span>
+stats.f_oneway(<span class="var">group1</span>, <span class="var">group2</span>, <span class="var">group3</span>)
+
+<span class="cm"># Shapiro-Wilk normality test</span>
+stats.shapiro(<span class="var">manual</span>)
+
+<span class="cm"># Non-parametric alternatives</span>
+stats.mannwhitneyu(<span class="var">manual</span>, <span class="var">auto</span>)      <span class="cm"># Mann-Whitney U (2 groups)</span>
+stats.kruskal(<span class="var">group1</span>, <span class="var">group2</span>, <span class="var">group3</span>)  <span class="cm"># Kruskal-Wallis (3+ groups)</span>
+
+<span class="cm"># Pearson and Spearman correlation with p-values</span>
+stats.pearsonr(<span class="var">x</span>, <span class="var">y</span>)
+stats.spearmanr(<span class="var">x</span>, <span class="var">y</span>)</pre>
+  </div>
+
+  <h3>Regression with statsmodels</h3>
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">OLS &amp; Logistic Regression — R-Style Summaries</div>
+      <div class="code-lang">PYTHON</div>
+    </div>
+    <pre><span class="kw">import</span> statsmodels.formula.api <span class="kw">as</span> smf
+<span class="kw">import</span> statsmodels.api <span class="kw">as</span> sm
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="var">df</span> <span class="op">=</span> pd.read_csv(<span class="str">"data/students.csv"</span>)
+
+<span class="cm"># Formula interface — mirrors R's lm(y ~ x) syntax exactly</span>
+<span class="var">model</span> <span class="op">=</span> smf.ols(<span class="str">"score ~ hours_studied + attendance"</span>, data<span class="op">=</span><span class="var">df</span>).fit()
+<span class="fn">print</span>(<span class="var">model</span>.summary())    <span class="cm"># full R-style output: coefs, SE, t, p, R², F-stat</span>
+
+<span class="cm"># Coefficients and confidence intervals as a tidy DataFrame</span>
+<span class="var">model</span>.params
+<span class="var">model</span>.conf_int()
+<span class="var">model</span>.rsquared; <span class="var">model</span>.aic; <span class="var">model</span>.bic
+
+<span class="cm"># Logistic regression — binary outcome</span>
+<span class="var">logit_model</span> <span class="op">=</span> smf.logit(<span class="str">"passed ~ hours_studied + attendance"</span>, data<span class="op">=</span><span class="var">df</span>).fit()
+<span class="fn">print</span>(<span class="var">logit_model</span>.summary())
+np.exp(<span class="var">logit_model</span>.params)     <span class="cm"># odds ratios</span>
+
+<span class="cm"># ANOVA table from a fitted OLS model</span>
+sm.stats.anova_lm(<span class="var">model</span>, typ<span class="op">=</span><span class="num">2</span>)</pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ statsmodels vs scikit-learn</div>
+    Reach for <strong>statsmodels</strong> when you need p-values, confidence intervals, and diagnostic statistics — inferential work, the kind you'd write up in a report. Reach for <strong>scikit-learn</strong> (next section) when the goal is prediction accuracy on new data rather than explaining relationships between variables.
+  </div>
+</section>
+
+<!-- SECTION 32 -->
+<section id="s32">
+  <div class="section-label">Section 32</div>
+  <h2>Introduction to scikit-learn</h2>
+  <p>scikit-learn standardises every model behind the same three methods: <code>fit()</code>, <code>predict()</code>, and <code>score()</code>. Learn that pattern once and it applies to linear models, trees, ensembles, and clustering alike.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">The Standard scikit-learn Workflow</div>
+      <div class="code-lang">PYTHON</div>
+    </div>
+    <pre><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression, LogisticRegression
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> mean_squared_error, r2_score, accuracy_score, classification_report
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="var">df</span> <span class="op">=</span> pd.read_csv(<span class="str">"data/students.csv"</span>)
+<span class="var">X</span> <span class="op">=</span> <span class="var">df</span>[[<span class="str">"hours_studied"</span>, <span class="str">"attendance"</span>]]
+<span class="var">y</span> <span class="op">=</span> <span class="var">df</span>[<span class="str">"score"</span>]
+
+<span class="cm">## 1. TRAIN/TEST SPLIT</span>
+<span class="var">X_train</span>, <span class="var">X_test</span>, <span class="var">y_train</span>, <span class="var">y_test</span> <span class="op">=</span> train_test_split(
+    <span class="var">X</span>, <span class="var">y</span>, test_size<span class="op">=</span><span class="num">0.2</span>, random_state<span class="op">=</span><span class="num">42</span>
+)
+
+<span class="cm">## 2. SCALE FEATURES (needed for distance-based / regularised models)</span>
+<span class="var">scaler</span> <span class="op">=</span> StandardScaler()
+<span class="var">X_train_scaled</span> <span class="op">=</span> <span class="var">scaler</span>.fit_transform(<span class="var">X_train</span>)
+<span class="var">X_test_scaled</span>  <span class="op">=</span> <span class="var">scaler</span>.transform(<span class="var">X_test</span>)    <span class="cm"># transform only, never re-fit on test</span>
+
+<span class="cm">## 3. FIT — regression example</span>
+<span class="var">reg</span> <span class="op">=</span> LinearRegression()
+<span class="var">reg</span>.fit(<span class="var">X_train</span>, <span class="var">y_train</span>)
+
+<span class="cm">## 4. PREDICT & EVALUATE</span>
+<span class="var">preds</span> <span class="op">=</span> <span class="var">reg</span>.predict(<span class="var">X_test</span>)
+mean_squared_error(<span class="var">y_test</span>, <span class="var">preds</span>, squared<span class="op">=</span><span class="kw">False</span>)   <span class="cm"># RMSE</span>
+r2_score(<span class="var">y_test</span>, <span class="var">preds</span>)
+
+<span class="cm">## --- CLASSIFICATION EXAMPLE ---</span>
+<span class="var">y_class</span> <span class="op">=</span> (<span class="var">df</span>[<span class="str">"score"</span>] <span class="op">&gt;=</span> <span class="num">50</span>).astype(<span class="fn">int</span>)
+<span class="var">Xc_train</span>, <span class="var">Xc_test</span>, <span class="var">yc_train</span>, <span class="var">yc_test</span> <span class="op">=</span> train_test_split(<span class="var">X</span>, <span class="var">y_class</span>, test_size<span class="op">=</span><span class="num">0.2</span>, random_state<span class="op">=</span><span class="num">42</span>)
+
+<span class="var">clf</span> <span class="op">=</span> RandomForestClassifier(n_estimators<span class="op">=</span><span class="num">200</span>, random_state<span class="op">=</span><span class="num">42</span>)
+<span class="var">clf</span>.fit(<span class="var">Xc_train</span>, <span class="var">yc_train</span>)
+<span class="var">class_preds</span> <span class="op">=</span> <span class="var">clf</span>.predict(<span class="var">Xc_test</span>)
+
+accuracy_score(<span class="var">yc_test</span>, <span class="var">class_preds</span>)
+<span class="fn">print</span>(classification_report(<span class="var">yc_test</span>, <span class="var">class_preds</span>))
+<span class="var">clf</span>.feature_importances_       <span class="cm"># which features drove predictions most</span>
+
+<span class="cm">## --- CROSS-VALIDATION — more robust than a single train/test split ---</span>
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> cross_val_score
+<span class="var">scores</span> <span class="op">=</span> cross_val_score(<span class="var">reg</span>, <span class="var">X</span>, <span class="var">y</span>, cv<span class="op">=</span><span class="num">5</span>, scoring<span class="op">=</span><span class="str">"r2"</span>)
+<span class="var">scores</span>.mean(); <span class="var">scores</span>.std()
+
+<span class="cm">## --- PIPELINES — chain preprocessing and model together, avoids leakage ---</span>
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> Pipeline
+<span class="var">pipe</span> <span class="op">=</span> Pipeline([
+    (<span class="str">"scaler"</span>, StandardScaler()),
+    (<span class="str">"model"</span>, LinearRegression())
+])
+<span class="var">pipe</span>.fit(<span class="var">X_train</span>, <span class="var">y_train</span>)
+<span class="var">pipe</span>.score(<span class="var">X_test</span>, <span class="var">y_test</span>)</pre>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠️ The Most Common Beginner Mistake</div>
+    Never call <code>.fit_transform()</code> on the test set. Fit scalers, encoders, and imputers only on training data, then use <code>.transform()</code> on the test set. Fitting on the full dataset before splitting leaks information from test to train and silently inflates your reported accuracy.
+  </div>
+</section>
+
+<!-- SECTION 33 -->
+<section id="s33">
+  <div class="section-label">Section 33</div>
+  <h2>Full Python Pipeline Example</h2>
+  <p>A complete, realistic script mirroring the R pipeline in Section 17 — load, clean, explore, model, visualise, export.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <div class="code-dots"><span></span><span></span><span></span></div>
+      <div class="code-title">analytics_pipeline.py — Complete Example</div>
+      <div class="code-lang">PYTHON</div>
+    </div>
+    <pre><span class="cm">## ============================================================
+## COMPLETE DATA ANALYTICS PIPELINE IN PYTHON
+## Author: Jean Marie Nyajura
+## ============================================================</span>
+
+<span class="cm">## 0. SETUP — import libraries</span>
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> seaborn <span class="kw">as</span> sns
+<span class="kw">import</span> statsmodels.formula.api <span class="kw">as</span> smf
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> r2_score
+
+sns.set_theme(style<span class="op">=</span><span class="str">"whitegrid"</span>)
+
+<span class="cm">## 1. LOAD DATA</span>
+<span class="var">df</span> <span class="op">=</span> sns.load_dataset(<span class="str">"iris"</span>)   <span class="cm"># demo dataset; swap for pd.read_csv(...) in real use</span>
+
+<span class="cm">## 2. CLEAN — standardise column names</span>
+<span class="var">df</span>.columns <span class="op">=</span> [c.lower().replace(<span class="str">" "</span>, <span class="str">"_"</span>) <span class="kw">for</span> c <span class="kw">in</span> <span class="var">df</span>.columns]
+
+<span class="cm">## 3. VALIDATE</span>
+<span class="fn">print</span>(<span class="str">f"Rows: {df.shape[0]}, Cols: {df.shape[1]}"</span>)
+<span class="fn">print</span>(<span class="str">f"Missing values: {df.isna().sum().sum()}"</span>)
+<span class="fn">print</span>(<span class="str">f"Duplicates: {df.duplicated().sum()}"</span>)
+
+<span class="cm">## 4. TRANSFORM — feature engineering</span>
+<span class="var">df</span>[<span class="str">"petal_ratio"</span>] <span class="op">=</span> <span class="var">df</span>[<span class="str">"petal_length"</span>] <span class="op">/</span> <span class="var">df</span>[<span class="str">"petal_width"</span>]
+<span class="var">df</span>[<span class="str">"sepal_area"</span>]  <span class="op">=</span> <span class="var">df</span>[<span class="str">"sepal_length"</span>] <span class="op">*</span> <span class="var">df</span>[<span class="str">"sepal_width"</span>]
+<span class="var">df</span>[<span class="str">"large_sepal"</span>] <span class="op">=</span> <span class="var">df</span>[<span class="str">"sepal_length"</span>] <span class="op">&gt;</span> <span class="var">df</span>[<span class="str">"sepal_length"</span>].mean()
+
+<span class="cm">## 5. SUMMARISE — group statistics</span>
+<span class="var">species_summary</span> <span class="op">=</span> <span class="var">df</span>.groupby(<span class="str">"species"</span>).agg(
+    mean_sepal_length<span class="op">=</span>(<span class="str">"sepal_length"</span>, <span class="str">"mean"</span>),
+    sd_sepal_length<span class="op">=</span>(<span class="str">"sepal_length"</span>, <span class="str">"std"</span>),
+    mean_petal_length<span class="op">=</span>(<span class="str">"petal_length"</span>, <span class="str">"mean"</span>),
+    n<span class="op">=</span>(<span class="str">"species"</span>, <span class="str">"count"</span>)
+).reset_index()
+<span class="fn">print</span>(<span class="var">species_summary</span>)
+
+<span class="cm">## 6. MODEL — does petal length predict petal width?</span>
+<span class="var">model</span> <span class="op">=</span> smf.ols(<span class="str">"petal_width ~ petal_length + C(species)"</span>, data<span class="op">=</span><span class="var">df</span>).fit()
+<span class="fn">print</span>(<span class="var">model</span>.summary())
+
+<span class="cm"># Train/test split version with scikit-learn, for a held-out R²</span>
+<span class="var">X</span> <span class="op">=</span> pd.get_dummies(<span class="var">df</span>[[<span class="str">"petal_length"</span>, <span class="str">"species"</span>]], drop_first<span class="op">=</span><span class="kw">True</span>)
+<span class="var">y</span> <span class="op">=</span> <span class="var">df</span>[<span class="str">"petal_width"</span>]
+<span class="var">X_train</span>, <span class="var">X_test</span>, <span class="var">y_train</span>, <span class="var">y_test</span> <span class="op">=</span> train_test_split(<span class="var">X</span>, <span class="var">y</span>, test_size<span class="op">=</span><span class="num">0.2</span>, random_state<span class="op">=</span><span class="num">42</span>)
+<span class="var">sk_model</span> <span class="op">=</span> LinearRegression().fit(<span class="var">X_train</span>, <span class="var">y_train</span>)
+<span class="fn">print</span>(<span class="str">f"Held-out R²: {r2_score(y_test, sk_model.predict(X_test)):.3f}"</span>)
+
+<span class="cm">## 7. VISUALISE</span>
+fig, axes <span class="op">=</span> plt.subplots(<span class="num">1</span>, <span class="num">2</span>, figsize<span class="op">=</span>(<span class="num">13</span>, <span class="num">5</span>))
+
+sns.scatterplot(data<span class="op">=</span><span class="var">df</span>, x<span class="op">=</span><span class="str">"petal_length"</span>, y<span class="op">=</span><span class="str">"petal_width"</span>,
+                 hue<span class="op">=</span><span class="str">"species"</span>, ax<span class="op">=</span>axes[<span class="num">0</span>])
+axes[<span class="num">0</span>].set_title(<span class="str">"Petal Length vs Width"</span>)
+
+sns.boxplot(data<span class="op">=</span><span class="var">df</span>, x<span class="op">=</span><span class="str">"species"</span>, y<span class="op">=</span><span class="str">"sepal_length"</span>, ax<span class="op">=</span>axes[<span class="num">1</span>])
+axes[<span class="num">1</span>].set_title(<span class="str">"Sepal Length by Species"</span>)
+
+plt.tight_layout()
+plt.savefig(<span class="str">"output/iris_analysis.png"</span>, dpi<span class="op">=</span><span class="num">300</span>)
+plt.show()
+
+<span class="cm">## 8. EXPORT RESULTS</span>
+<span class="var">species_summary</span>.to_csv(<span class="str">"output/species_summary.csv"</span>, index<span class="op">=</span><span class="kw">False</span>)
+<span class="var">df</span>.to_parquet(<span class="str">"output/iris_processed.parquet"</span>)
+
+<span class="fn">print</span>(<span class="str">"\n✅ Pipeline complete! Results saved to /output/"</span>)</pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">🚀 Next Steps in Python</div>
+    From here, explore <strong>XGBoost/LightGBM</strong> for gradient-boosted models, <strong>Plotly/Dash</strong> or <strong>Streamlit</strong> for interactive dashboards, <strong>Airflow</strong> or <strong>Prefect</strong> for scheduling production pipelines, and <strong>PyTorch/TensorFlow</strong> once a project moves into deep learning.
+  </div>
+</section>
+
+<!-- PART IV DIVIDER -->
+<div class="part-divider">
+  <div class="part-label">Part IV</div>
+  <h2>Choosing the Right Tool</h2>
+  <p>All three tools solve the same underlying problems. The differences that matter are speed of iteration, statistical depth, and who else needs to open the file.</p>
+</div>
+
+<!-- SECTION 34 -->
+<section id="s34">
+  <div class="section-label">Section 34</div>
+  <h2>R vs Excel vs Python</h2>
+  <p>None of these tools is strictly "better" — each optimises for a different constraint. The table below compares them across the dimensions that actually decide which one to reach for on a given day.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Dimension</th><th>R</th><th>Excel</th><th>Python</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Best for</td><td>Statistical inference, academic/biostatistics work</td><td>Ad-hoc analysis, stakeholder reports, no-install accessibility</td><td>General-purpose scripting, ML, production pipelines</td></tr>
+        <tr><td>Learning curve</td><td>Moderate — formula syntax is unique but consistent</td><td>Low — most people already know the basics</td><td>Moderate — general programming concepts required</td></tr>
+        <tr><td>Statistical depth</td><td>Deepest — built for statisticians, thousands of CRAN packages</td><td>Shallow — ToolPak covers basics only</td><td>Deep, via statsmodels/scipy, though slightly less native than R</td></tr>
+        <tr><td>Machine learning</td><td>Capable (tidymodels, caret) but a secondary strength</td><td>Not viable beyond trivial cases</td><td>Industry standard (scikit-learn, XGBoost, PyTorch)</td></tr>
+        <tr><td>Visualisation quality</td><td>Excellent — ggplot2's grammar of graphics is unmatched for statistical plots</td><td>Good for standard business charts, PivotCharts</td><td>Excellent and highly flexible — matplotlib/seaborn/plotly</td></tr>
+        <tr><td>Sharing with non-technical people</td><td>Awkward — recipients need R installed, or you export static output</td><td>Best — everyone has Excel or a viewer</td><td>Awkward — same issue as R, unless wrapped in a dashboard/app</td></tr>
+        <tr><td>Reproducibility</td><td>Excellent — scripts are inherently version-controllable</td><td>Weak unless disciplined with Power Query and Tables</td><td>Excellent — scripts + notebooks + version control</td></tr>
+        <tr><td>Handling very large data</td><td>Good with data.table; struggles beyond available RAM without extra tooling</td><td>Poor — becomes sluggish well before 1M rows</td><td>Good with pandas; best with Dask/Spark for true big data</td></tr>
+        <tr><td>Production / automation</td><td>Possible (plumber, cron) but less common</td><td>Weak — VBA macros are the ceiling</td><td>Best — integrates into APIs, pipelines, cloud services natively</td></tr>
+        <tr><td>Installation friction</td><td>Requires install</td><td>Usually pre-installed on business machines</td><td>Requires install, plus environment management</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>A Practical Decision Guide</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🎓</div>
+      <h4>Choose R when...</h4>
+      <p>The deliverable is a formal statistical result: a hypothesis test, a regression writeup, a survey analysis, or an academic paper.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h4>Choose Excel when...</h4>
+      <p>The audience is non-technical, the dataset is small enough to fit comfortably, and speed of a one-off answer matters more than reproducibility.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🐍</div>
+      <h4>Choose Python when...</h4>
+      <p>The work needs to become a repeatable pipeline, feed a machine learning model, or eventually run as a scheduled job or API.</p>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-title">📘 In Practice</div>
+    Most real analytics workflows blend all three: raw exports arrive as Excel or CSV, get cleaned and modelled in Python or R, and the final summary often gets exported back into an Excel or PDF report for stakeholders who will never open a script. Fluency across all three is what makes an analyst genuinely tool-agnostic — solving the problem first, and picking the tool second.
+  </div>
+</section>
+
+<!-- SECTION 35 -->
+<section id="s35">
+  <div class="section-label">Section 35</div>
+  <h2>Next Steps</h2>
+  <p>This guide covers the core 80% that shows up in almost every analytics task. From here, depth comes from applying these tools to real, messy datasets rather than more reading.</p>
+
+  <h3>Suggested Learning Path</h3>
+  <div class="step-row"><span class="step">1</span><div><strong>Pick one real dataset you care about</strong> — attachment logbook data, CIRC Finance transactions, or a public Kenyan open-data set — and run the full pipeline (load → clean → EDA → model → visualise → export) in all three tools on the same data. The differences click faster by contrast than by reading.</div></div>
+  <div class="step-row"><span class="step">2</span><div><strong>Go deeper in R</strong> with R Markdown or Quarto for reproducible reports that mix code, output, and prose in one document — genuinely useful for attachment reports and academic writeups.</div></div>
+  <div class="step-row"><span class="step">3</span><div><strong>Go deeper in Excel</strong> with Power Pivot and DAX (Data Analysis Expressions) — the natural next step after PivotTables, letting you build proper data models across multiple related tables.</div></div>
+  <div class="step-row"><span class="step">4</span><div><strong>Go deeper in Python</strong> with a small end-to-end project: wrap a trained scikit-learn model in a Flask API, exactly like the eye disease classifier and multi-domain AI platform pattern already in your toolkit.</div></div>
+  <div class="step-row"><span class="step">5</span><div><strong>Learn SQL alongside all three</strong> — nearly every real dataset eventually lives in a database, and <code>DBI</code>/<code>RSQLite</code> (R), Power Query (Excel), and <code>sqlite3</code>/<code>SQLAlchemy</code> (Python) all assume you can write a competent <code>SELECT</code>.</div></div>
+
+  <h3>Quick Reference: Where to Go for More</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Topic</th><th>Resource</th></tr></thead>
+      <tbody>
+        <tr><td>R / tidyverse</td><td><code>r4ds.hadley.nz</code> — R for Data Science, free online</td></tr>
+        <tr><td>ggplot2 gallery</td><td><code>r-graph-gallery.com</code></td></tr>
+        <tr><td>Excel formulas</td><td><code>support.microsoft.com/excel</code> official function reference</td></tr>
+        <tr><td>pandas</td><td><code>pandas.pydata.org/docs</code> — especially the "10 minutes to pandas" guide</td></tr>
+        <tr><td>scikit-learn</td><td><code>scikit-learn.org/stable/user_guide.html</code></td></tr>
+        <tr><td>Statistics fundamentals</td><td>Any applied stats textbook covering hypothesis testing and regression — the concepts transfer across all three tools</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✅ Final Word</div>
+    Tools change every few years; the underlying workflow — import, tidy, transform, visualise, model, communicate — does not. Master that pipeline once and every new tool becomes a matter of learning new syntax for a shape of thinking you already have.
+  </div>
+</section>
